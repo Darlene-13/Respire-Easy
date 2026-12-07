@@ -1,1924 +1,299 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth"><head><base href="https://155242094-atari-embeds.googleusercontent.com/embeds/d9ee473f756ca21cfc44f2d76befc07d/inner-frame-minified.html?jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.en.smUXTMp7CeY.O%2Fd%3D1%2Frs%3DAHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A%2Fm%3D__features__" target="_blank">
-      <script>
-        (function() {
-          if (window.__atariInitRender) {
-            window.__atariInitRender(false);
-            return;
-          }
-          var isLiquid = false;
-          var guardsInstalled = false;
-          var LOCAL_DOWNLOAD_URL_RE = /^(?:blob|data):/i;
-          var PROTOCOL_RELATIVE_RE = /^[\/\\]{2}/;
-          var FORBIDDEN_TAG_RE = /^(?:iframe|frame|object|embed)$/i;
-          var XLINK_NS = 'http://www.w3.org/1999/xlink';
-          var origPreventDefault = Event.prototype.preventDefault;
-          var origStopPropagation = Event.prototype.stopPropagation;
-          var origStopImmediatePropagation =
-              Event.prototype.stopImmediatePropagation;
-          var origAddEventListener = EventTarget.prototype.addEventListener;
-          var origRemoveEventListener =
-              EventTarget.prototype.removeEventListener;
-          var origWindowStop = window.stop ? window.stop.bind(window) : null;
-          var origElementRemove = Element.prototype.remove;
-          var origGetAttribute = Element.prototype.getAttribute;
-          var origGetAttributeNS = Element.prototype.getAttributeNS;
-          var origHasAttribute = Element.prototype.hasAttribute;
-          var origHasAttributeNS = Element.prototype.hasAttributeNS;
-          var origSetAttribute = Element.prototype.setAttribute;
-          var origSetAttributeNS = Element.prototype.setAttributeNS;
-          var origSetAttributeNode = Element.prototype.setAttributeNode;
-          var origSetAttributeNodeNS = Element.prototype.setAttributeNodeNS;
-          var origRemoveAttribute = Element.prototype.removeAttribute;
-          var origRemoveAttributeNS = Element.prototype.removeAttributeNS;
-          var origComposedPath = Event.prototype.composedPath;
-          var origCreateElement = Document.prototype.createElement;
-          var origCreateElementNS = Document.prototype.createElementNS;
-          var validatingEvents =
-              typeof WeakSet !== 'undefined' ? new WeakSet() : null;
-          var activeDeferredListeners = null;
-          var inProgrammaticClick = 0;
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RespireEasy — Where Environmentalism Meets Human Care</title>
+<meta name="description" content="Grassroots respiratory health and environmental advocacy in Kenya, founded by Rebeccah Atang'a.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
 
-          function isLinkElement(el) {
-            var tag = el && el.tagName && el.tagName.toLowerCase();
-            return tag === 'a' || tag === 'area';
-          }
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <linearGradient id="wind" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4DA68A"/><stop offset=".55" stop-color="#38A3A5"/><stop offset="1" stop-color="#4FC3F7"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8BC34A"/><stop offset=".55" stop-color="#2E7D32"/><stop offset="1" stop-color="#14452F"/></linearGradient>
+  </defs>
+  <symbol id="logo" viewBox="0 0 140 120">
+    <path d="M36 58C35 32 51 18 66 15M80 15c16 3 30 18 28 39M56 96c12 7 26 5 36-3" fill="none" stroke="#14452F" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M73 5 63 21h20zM70.5 19h5v25h-5zM68 35c-16 0-23 15-23 32 8-3 15-5 23-7zM78 35c16 0 23 15 23 33-6 8-12 13-15 12-5-5-8-13-8-21z" fill="#14452F"/>
+    <path d="m67 48-13-4m11 10-13 2m7-9-3-8m23 9 13-4m-11 11 13 2m-7-10 3-8m-4 17 4 9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M15 69c17-15 36 5 56-16-7 18-28 13-56 16zM8 83c21-19 45 5 67-19-7 22-33 16-67 19z" fill="url(#wind)"/>
+    <path d="m33 86 14 10-7-10z" fill="#4FC3F7"/>
+    <path d="M86 90c-1-25 19-34 42-47 2 29-11 51-39 49 11-11 24-23 32-37-12 11-24 23-35 35z" fill="url(#leaf)"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20c6 0 10-4 10-10V3c-5 3-14 1-15 10 0 4 2 7 5 7zM2 21c1-5 4-7 9-8"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 4 13C0 9 3 3 7.500 4c2 0 3.500 1.500 4.500 3 1-1.500 2.500-3 4.500-3C21 3 24 9 20 13z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5M22 9v7"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M2 8h8a3 3 0 1 0-3-3M2 12h16a3 3 0 1 0-3-5M2 16h11a3 3 0 1 1-3 4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v8c0 5 4 8 8 9 4-1 8-4 8-9V5zM9 12h6m-3-3v6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+  <symbol id="i-spacer" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10 20 10-10a5 5 0 0 0-6-6L4 14a5 5 0 0 0 6 6zM8.500 8.500l7 7"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2zm0 0v15"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 2c2 4 3 5 7 7l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 2 5c0-1 1-2 2-2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></symbol>
+</svg>
 
-          function hasLinkHref(link) {
-            return origHasAttribute.call(link, 'href') ||
-                origHasAttributeNS.call(link, XLINK_NS, 'href');
-          }
+<div class="progress" aria-hidden="true"><span></span></div>
 
-          // Returns the href of an HTML or SVG link, which may only have the
-          // legacy xlink:href attribute.
-          function getLinkHref(link) {
-            return origGetAttribute.call(link, 'href') ||
-                origGetAttributeNS.call(link, XLINK_NS, 'href');
-          }
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <svg class="logo"><use href="#logo"/></svg>
+      <span><b>RESPIRE EASY</b><small>Where environmentalism meets human care</small></span>
+    </a>
+    <button id="menu-btn" class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i"><use href="#i-menu"/></svg></button>
+    <nav id="nav">
+      <a href="#vision">Our Vision</a>
+      <a href="#green-barriers">Green Barriers</a>
+      <a href="#care-kit">Care Kit</a>
+      <a href="#first-aid">First Aid</a>
+      <a href="#founder">Founder</a>
+      <a class="btn" href="#partner">Partner With Us <svg class="i"><use href="#i-arrow"/></svg></a>
+    </nav>
+  </div>
+</header>
 
-          function removeLinkHref(link) {
-            origRemoveAttribute.call(link, 'href');
-            origRemoveAttributeNS.call(link, XLINK_NS, 'href');
-          }
+<main id="top">
 
-          // Returns whether the link downloads a file that the app created,
-          // which doesn't send data to other sites.
-          function isLocalDownloadLink(link, href) {
-            return origHasAttribute.call(link, 'download') &&
-                LOCAL_DOWNLOAD_URL_RE.test(href);
-          }
-
-          function isRefreshValue(val) {
-            return String(val || '').trim().toLowerCase() === 'refresh';
-          }
-
-          function purgeMetaRefresh(root) {
-            if (!root || !root.querySelectorAll) return;
-            var metas = root.querySelectorAll('meta[http-equiv]');
-            for (var i = 0; i < metas.length; i++) {
-              if (isRefreshValue(
-                  origGetAttribute.call(metas[i], 'http-equiv'))) {
-                origElementRemove.call(metas[i]);
-              }
-            }
-            var frames = root.querySelectorAll('iframe, frame, object, embed');
-            for (var j = 0; j < frames.length; j++) {
-              origElementRemove.call(frames[j]);
-            }
-          }
-
-          function getParentOrHost(node) {
-            if (!node) return null;
-            if (node.parentElement) return node.parentElement;
-            var parent = node.parentNode;
-            return parent && parent.host ? parent.host : null;
-          }
-
-          function findLinkFromNode(startNode, requireHref) {
-            var el = startNode;
-            while (el && el !== document) {
-              if (isLinkElement(el) && (!requireHref || hasLinkHref(el))) {
-                return el;
-              }
-              el = getParentOrHost(el);
-            }
-            return null;
-          }
-
-          function findLinkFromEvent(e) {
-            if (origComposedPath) {
-              try {
-                var path = origComposedPath.call(e);
-                for (var i = 0; i < path.length; i++) {
-                  var node = path[i];
-                  if (isLinkElement(node) && hasLinkHref(node)) {
-                    return node;
-                  }
-                }
-              } catch (err) {}
-            }
-            return findLinkFromNode(e.target, true);
-          }
-
-          // Keeps the app from opening popups, navigating its frame, and
-          // adding meta refresh tags. document.open() keeps the window, its
-          // prototypes, and the document, so these are installed once per
-          // frame rather than on every render.
-          function installNavigationGuards() {
-            try {
-              Object.defineProperty(window, 'open', {
-                value: function() {
-                  return null;
-                },
-                writable: false,
-                configurable: false
-              });
-            } catch (err) {
-              window.open = function() {
-                return null;
-              };
-            }
-            if (window.navigation && window.navigation.addEventListener) {
-              origAddEventListener.call(
-                  window.navigation, 'navigate', function(e) {
-                    if (!e.cancelable || e.destination.sameDocument) return;
-                    if (e.downloadRequest !== null &&
-                        LOCAL_DOWNLOAD_URL_RE.test(e.destination.url)) {
-                      return;
-                    }
-                    origPreventDefault.call(e);
-                  }, true);
-            }
-            var iframeWinDesc = typeof HTMLIFrameElement !== 'undefined' &&
-                Object.getOwnPropertyDescriptor(
-                    HTMLIFrameElement.prototype, 'contentWindow');
-            if (iframeWinDesc && iframeWinDesc.get) {
-              Object.defineProperty(
-                  HTMLIFrameElement.prototype, 'contentWindow', {
-                    get: function() {
-                      return null;
-                    },
-                    configurable: false,
-                    enumerable: true
-                  });
-            }
-            var iframeDocDesc = typeof HTMLIFrameElement !== 'undefined' &&
-                Object.getOwnPropertyDescriptor(
-                    HTMLIFrameElement.prototype, 'contentDocument');
-            if (iframeDocDesc && iframeDocDesc.get) {
-              Object.defineProperty(
-                  HTMLIFrameElement.prototype, 'contentDocument', {
-                    get: function() {
-                      return null;
-                    },
-                    configurable: false,
-                    enumerable: true
-                  });
-            }
-            Document.prototype.createElement = function(tagName, options) {
-              if (FORBIDDEN_TAG_RE.test(String(tagName || ''))) {
-                return origCreateElement.call(this, 'div', options);
-              }
-              return origCreateElement.apply(this, arguments);
-            };
-            if (origCreateElementNS) {
-              Document.prototype.createElementNS = function(ns, qName, opts) {
-                var local = String(qName || '').split(':').pop();
-                if (FORBIDDEN_TAG_RE.test(local)) {
-                  return origCreateElement.call(this, 'div');
-                }
-                return origCreateElementNS.apply(this, arguments);
-              };
-            }
-            var origClick = HTMLElement.prototype.click;
-            HTMLElement.prototype.click = function() {
-              var link = findLinkFromNode(this, true);
-              if (link) {
-                var clickHref = (getLinkHref(link) || '').trim();
-                if (!clickHref.startsWith('#') &&
-                    !isLocalDownloadLink(link, clickHref)) {
-                  return;
-                }
-              }
-              inProgrammaticClick++;
-              try {
-                return origClick.apply(this, arguments);
-              } finally {
-                inProgrammaticClick--;
-              }
-            };
-            function isMetaRefreshAttr(el, name, value) {
-              return el && el.tagName &&
-                  el.tagName.toLowerCase() === 'meta' &&
-                  String(name || '').trim().toLowerCase() === 'http-equiv' &&
-                  isRefreshValue(value);
-            }
-            function validateIfActiveLink(el) {
-              if (!activeDeferredListeners || !isLinkElement(el) ||
-                  !hasLinkHref(el)) {
-                return;
-              }
-              var curHref = (getLinkHref(el) || '').trim();
-              if (!curHref.startsWith('#')) {
-                handleLiquidExternalLink(
-                    activeDeferredListeners.event, el, curHref,
-                    activeDeferredListeners.programmatic);
-              }
-            }
-            Element.prototype.setAttribute = function(name, value) {
-              if (isMetaRefreshAttr(this, name, value)) {
-                origElementRemove.call(this);
-                return;
-              }
-              var res = origSetAttribute.apply(this, arguments);
-              if (String(name || '').toLowerCase() === 'href') {
-                validateIfActiveLink(this);
-              }
-              return res;
-            };
-            if (origSetAttributeNS) {
-              Element.prototype.setAttributeNS = function(ns, name, value) {
-                var local = String(name || '');
-                if (local.includes(':')) local = local.split(':').pop();
-                if (isMetaRefreshAttr(this, local, value)) {
-                  origElementRemove.call(this);
-                  return;
-                }
-                var res = origSetAttributeNS.apply(this, arguments);
-                if (local.toLowerCase() === 'href') {
-                  validateIfActiveLink(this);
-                }
-                return res;
-              };
-            }
-            if (origSetAttributeNode) {
-              Element.prototype.setAttributeNode = function(attr) {
-                if (attr && isMetaRefreshAttr(this, attr.name, attr.value)) {
-                  origElementRemove.call(this);
-                  return null;
-                }
-                var res = origSetAttributeNode.apply(this, arguments);
-                if (attr && String(attr.name || '').toLowerCase() === 'href') {
-                  validateIfActiveLink(this);
-                }
-                return res;
-              };
-            }
-            if (origSetAttributeNodeNS) {
-              Element.prototype.setAttributeNodeNS = function(attr) {
-                var name = attr && (attr.localName || attr.name);
-                if (attr && isMetaRefreshAttr(this, name, attr.value)) {
-                  origElementRemove.call(this);
-                  return null;
-                }
-                var res = origSetAttributeNodeNS.apply(this, arguments);
-                if (String(name || '').toLowerCase() === 'href') {
-                  validateIfActiveLink(this);
-                }
-                return res;
-              };
-            }
-            function wrapHrefSetter(ctor) {
-              if (!ctor || !ctor.prototype) return;
-              var hrefDesc = Object.getOwnPropertyDescriptor(
-                  ctor.prototype, 'href');
-              if (hrefDesc && hrefDesc.set) {
-                Object.defineProperty(ctor.prototype, 'href', {
-                  get: hrefDesc.get,
-                  set: function(value) {
-                    hrefDesc.set.call(this, value);
-                    validateIfActiveLink(this);
-                  },
-                  configurable: true,
-                  enumerable: true
-                });
-              }
-            }
-            if (typeof HTMLAnchorElement !== 'undefined') {
-              wrapHrefSetter(HTMLAnchorElement);
-            }
-            if (typeof HTMLAreaElement !== 'undefined') {
-              wrapHrefSetter(HTMLAreaElement);
-            }
-            if (typeof HTMLMetaElement !== 'undefined') {
-              var desc = Object.getOwnPropertyDescriptor(
-                  HTMLMetaElement.prototype, 'httpEquiv');
-              if (desc && desc.set) {
-                Object.defineProperty(HTMLMetaElement.prototype, 'httpEquiv', {
-                  get: desc.get,
-                  set: function(value) {
-                    if (isRefreshValue(value)) {
-                      origElementRemove.call(this);
-                      return;
-                    }
-                    desc.set.call(this, value);
-                  },
-                  configurable: true,
-                  enumerable: true
-                });
-              }
-            }
-            Event.prototype.stopPropagation = function() {
-              if (validatingEvents && validatingEvents.has(this)) {
-                return;
-              }
-              return origStopPropagation.apply(this, arguments);
-            };
-            Event.prototype.stopImmediatePropagation = function() {
-              if (validatingEvents && validatingEvents.has(this)) {
-                return;
-              }
-              return origStopImmediatePropagation.apply(this, arguments);
-            };
-            var cancelBubbleDesc = Object.getOwnPropertyDescriptor(
-                Event.prototype, 'cancelBubble');
-            if (cancelBubbleDesc && cancelBubbleDesc.set) {
-              Object.defineProperty(Event.prototype, 'cancelBubble', {
-                get: cancelBubbleDesc.get,
-                set: function(val) {
-                  if (val && validatingEvents && validatingEvents.has(this)) {
-                    return;
-                  }
-                  cancelBubbleDesc.set.call(this, val);
-                },
-                configurable: true,
-                enumerable: true
-              });
-            }
-            function wrapAddEventListener(origFn) {
-              return function(type, listener, options) {
-                var res = origFn.apply(this, arguments);
-                if (activeDeferredListeners &&
-                    type === activeDeferredListeners.type) {
-                  origRemoveEventListener.call(
-                      window, activeDeferredListeners.type,
-                      activeDeferredListeners.fn, false);
-                  origAddEventListener.call(
-                      window, activeDeferredListeners.type,
-                      activeDeferredListeners.fn, false);
-                }
-                return res;
-              };
-            }
-            var origWinAdd = window.addEventListener || origAddEventListener;
-            EventTarget.prototype.addEventListener =
-                wrapAddEventListener(origAddEventListener);
-            if (typeof Window !== 'undefined' && Window.prototype) {
-              try {
-                Window.prototype.addEventListener =
-                    wrapAddEventListener(origWinAdd);
-              } catch (err) {}
-            }
-            try {
-              window.addEventListener = wrapAddEventListener(origWinAdd);
-            } catch (err) {}
-            function observeMutations(target) {
-              if (!target || typeof MutationObserver === 'undefined') return;
-              new MutationObserver(function(mutations) {
-                if (activeDeferredListeners) {
-                  for (var i = 0; i < mutations.length; i++) {
-                    var m = mutations[i];
-                    if (m.type === 'attributes' &&
-                        isLinkElement(m.target) &&
-                        hasLinkHref(m.target)) {
-                      var mHref = (getLinkHref(m.target) || '').trim();
-                      if (!mHref.startsWith('#')) {
-                        handleLiquidExternalLink(
-                            activeDeferredListeners.event, m.target, mHref,
-                            activeDeferredListeners.programmatic);
-                      }
-                    }
-                  }
-                }
-                purgeMetaRefresh(target);
-              }).observe(target, {
-                childList: true,
-                subtree: true,
-                attributes: true,
-                attributeFilter: ['http-equiv', 'href']
-              });
-            }
-            observeMutations(document);
-            if (Element.prototype.attachShadow) {
-              var origAttachShadow = Element.prototype.attachShadow;
-              Element.prototype.attachShadow = function() {
-                var sr = origAttachShadow.apply(this, arguments);
-                observeMutations(sr);
-                return sr;
-              };
-            }
-          }
-
-          // Returns the URL of an absolute or protocol-relative href, or null.
-          function parseAbsoluteUrl(href) {
-            var candidate =
-                PROTOCOL_RELATIVE_RE.test(href) ? 'https:' + href : href;
-            try {
-              return new URL(candidate);
-            } catch (err) {
-              return null;
-            }
-          }
-
-          // Opens the link in a new tab through the Google redirector, which
-          // warns users before they leave for another site.
-          function routeThroughRedirector(link, url) {
-            var redirectUrl = url.href;
-            if (url.origin !== 'https://www.google.com' ||
-                url.pathname !== '/url' ||
-                !url.searchParams.has('q')) {
-              redirectUrl = 'https://www.google.com/url?q=' +
-                  encodeURIComponent(url.href);
-            }
-            origSetAttribute.call(link, 'href', redirectUrl);
-            origRemoveAttributeNS.call(link, XLINK_NS, 'href');
-            origSetAttribute.call(link, 'target', '_blank');
-            origSetAttribute.call(link, 'rel', 'noopener noreferrer');
-          }
-
-          // Lets Liquid App links open web pages only through the redirector,
-          // and blocks links with other protocols, such as javascript:.
-          // Context menu events rewrite or remove the link attribute so that
-          // "Open link in new tab" also goes through the redirector or is
-          // disabled.
-          function handleLiquidExternalLink(e, link, href, programmatic) {
-            if (isLocalDownloadLink(link, href)) return;
-            if (programmatic || inProgrammaticClick > 0) {
-              removeLinkHref(link);
-              origPreventDefault.call(e);
-              origStopPropagation.call(e);
-              return;
-            }
-            var url = parseAbsoluteUrl(href);
-            var protocol = url ? url.protocol : '';
-            if (protocol === 'http:' || protocol === 'https:') {
-              routeThroughRedirector(link, url);
-            } else if (protocol !== 'mailto:' && protocol !== 'tel:') {
-              if (e.type === 'contextmenu') {
-                removeLinkHref(link);
-              } else {
-                origPreventDefault.call(e);
-                origStopPropagation.call(e);
-              }
-            }
-          }
-
-          function validateLiquidLinkAfterBubble(e, anchor, programmatic) {
-            if (validatingEvents) {
-              validatingEvents.add(e);
-            }
-            var state = {
-              type: e.type,
-              fn: onBubble,
-              event: e,
-              programmatic: programmatic
-            };
-            activeDeferredListeners = state;
-            function checkTarget(ev) {
-              var targetLink = anchor || findLinkFromEvent(ev);
-              if (!targetLink || !hasLinkHref(targetLink)) return;
-              var latestHref = (getLinkHref(targetLink) || '').trim();
-              if (!latestHref.startsWith('#')) {
-                handleLiquidExternalLink(
-                    ev, targetLink, latestHref, programmatic);
-              }
-            }
-            Promise.resolve().then(function() {
-              checkTarget(e);
-              if (activeDeferredListeners === state) {
-                activeDeferredListeners = null;
-              }
-            });
-            function onBubble(ev) {
-              origRemoveEventListener.call(window, ev.type, onBubble, false);
-              checkTarget(ev);
-            }
-            origAddEventListener.call(window, e.type, onBubble, false);
-          }
-
-          function handleLinkClick(e) {
-            var programmatic = inProgrammaticClick > 0;
-            // Find the nearest ancestor link (handles nested icons, spans,
-            // svgs, and shadow DOM).
-            var anchor = findLinkFromEvent(e);
-            if (!anchor) {
-              if (isLiquid) {
-                validateLiquidLinkAfterBubble(e, null, programmatic);
-              }
-              return;
-            }
-
-            if (isLiquid) {
-              validateLiquidLinkAfterBubble(e, anchor, programmatic);
-            }
-            var href = (getLinkHref(anchor) || '').trim();
-            if (!href.startsWith('#')) {
-              if (isLiquid) {
-                handleLiquidExternalLink(e, anchor, href, programmatic);
-              }
-              return;
-            }
-            if (e.type === 'contextmenu') return;
-
-            // Prevent default <base target="_blank"> navigation to a new blank tab.
-            origPreventDefault.call(e);
-            if (!isLiquid) {
-              origStopPropagation.call(e);
-            }
-
-            // Handle empty anchor or top anchor.
-            if (href === '#' || href === '#top') {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-              return;
-            }
-
-            // Resolve target element by id, falling back to legacy name attribute.
-            var targetId = href.slice(1);
-            try {
-              targetId = decodeURIComponent(targetId);
-            } catch (err) {}
-
-            var targetEl = document.getElementById(targetId);
-            if (!targetEl) {
-              try {
-                var escaped = window.CSS && CSS.escape ? CSS.escape(targetId) : targetId.replace(/["\\]/g, '\\$&');
-                targetEl = document.querySelector('[name="' + escaped + '"]');
-              } catch (err) {}
-            }
-
-            // Smoothly scroll to the target within the embed and update URL hash history.
-            if (targetEl) {
-              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              if (window.history && window.history.pushState) {
-                window.history.pushState(null, '', href);
-              }
-            }
-          }
-
-          function initRender(nextIsLiquid) {
-            isLiquid = isLiquid || !!nextIsLiquid;
-            if (isLiquid) {
-              if (!guardsInstalled) {
-                guardsInstalled = true;
-                installNavigationGuards();
-              } else {
-                try {
-                  window.addEventListener =
-                      EventTarget.prototype.addEventListener;
-                } catch (err) {}
-              }
-              // document.open() removes the window's listeners, so this is
-              // added on every render.
-              origAddEventListener.call(window, 'beforeunload', function(e) {
-                origPreventDefault.call(e);
-                if (origWindowStop) {
-                  origWindowStop();
-                }
-              }, true);
-              purgeMetaRefresh(document);
-            }
-            // Listen during capturing phase to preempt <base target="_blank">.
-            origAddEventListener.call(
-                document, 'click', handleLinkClick, true);
-            if (isLiquid) {
-              origAddEventListener.call(
-                  document, 'auxclick', handleLinkClick, true);
-              origAddEventListener.call(
-                  document, 'contextmenu', handleLinkClick, true);
-            }
-          }
-
-          try {
-            Object.defineProperty(window, '__atariInitRender', {
-              value: initRender,
-              writable: false,
-              configurable: false
-            });
-          } catch (err) {
-            window.__atariInitRender = initRender;
-          }
-          initRender(false);
-        })();
-      </script>
-    
-
-
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RespireEasy — Where Environmentalism Meets Human Care | Rebeccah Atang'a</title>
-  <meta name="description" content="RespireEasy is a grassroots respiratory health and environmental advocacy initiative founded by Rebeccah Atang'a, bridging emergency respiratory care and natural botanical air-purifying green barriers.">
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            display: ['Fraunces', 'serif'],
-          },
-          colors: {
-            respire: {
-              teal: '#0F3D3E',
-              tealDark: '#092829',
-              tealLight: '#1A5658',
-              leaf: '#2E7D32',
-              leafBright: '#689F38',
-              breeze: '#0288D1',
-              breezeLight: '#4FC3F7',
-              sage: '#F4F9F6',
-              cream: '#FAFDFB',
-            }
-          },
-          boxShadow: {
-            'soft': '0 10px 40px -10px rgba(15, 61, 62, 0.08)',
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    .hero-gradient {
-      background: radial-gradient(circle at 85% 15%, rgba(79, 195, 247, 0.14) 0%, transparent 45%),
-                  radial-gradient(circle at 10% 80%, rgba(104, 159, 56, 0.14) 0%, transparent 50%),
-                  linear-gradient(180deg, #F4F9F6 0%, #FFFFFF 100%);
-    }
-    .kit-item-btn.active {
-      background-color: #0F3D3E;
-      color: #FFFFFF;
-      border-color: #0F3D3E;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px -4px rgba(15, 61, 62, 0.25);
-    }
-    .kit-item-btn.active .kit-icon-wrap {
-      background-color: rgba(255, 255, 255, 0.15);
-      color: #4FC3F7;
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
-    }
-    .animate-float {
-      animation: floatSlow 5s ease-in-out infinite;
-    }
-  </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Plus Jakarta Sans, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.-inset-4{inset:-1rem}.inset-0{inset:0px}.-bottom-16{bottom:-4rem}.-bottom-24{bottom:-6rem}.-left-16{left:-4rem}.-left-24{left:-6rem}.-right-16{right:-4rem}.-right-24{right:-6rem}.-top-16{top:-4rem}.-top-24{top:-6rem}.top-0{top:0px}.z-10{z-index:10}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-14{margin-bottom:3.5rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2\.5{height:0.625rem}.h-20{height:5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-48{height:12rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-96{height:24rem}.h-auto{height:auto}.h-full{height:100%}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-48{width:12rem}.w-5{width:1.25rem}.w-56{width:14rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-96{width:24rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-10{gap:2.5rem}.gap-12{gap:3rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-8{gap:2rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.scroll-smooth{scroll-behavior:smooth}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2\.25rem\]{border-radius:2.25rem}.rounded-\[2\.5rem\]{border-radius:2.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-respire-breeze\/15{border-color:rgb(2 136 209 / 0.15)}.border-respire-leaf\/15{border-color:rgb(46 125 50 / 0.15)}.border-respire-leaf\/30{border-color:rgb(46 125 50 / 0.3)}.border-respire-teal\/10{border-color:rgb(15 61 62 / 0.1)}.border-respire-teal\/15{border-color:rgb(15 61 62 / 0.15)}.border-respire-teal\/5{border-color:rgb(15 61 62 / 0.05)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.bg-amber-500\/10{background-color:rgb(245 158 11 / 0.1)}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/10{background-color:rgb(16 185 129 / 0.1)}.bg-respire-breeze{--tw-bg-opacity:1;background-color:rgb(2 136 209 / var(--tw-bg-opacity, 1))}.bg-respire-breeze\/10{background-color:rgb(2 136 209 / 0.1)}.bg-respire-breeze\/25{background-color:rgb(2 136 209 / 0.25)}.bg-respire-breezeLight{--tw-bg-opacity:1;background-color:rgb(79 195 247 / var(--tw-bg-opacity, 1))}.bg-respire-leaf{--tw-bg-opacity:1;background-color:rgb(46 125 50 / var(--tw-bg-opacity, 1))}.bg-respire-leaf\/10{background-color:rgb(46 125 50 / 0.1)}.bg-respire-leaf\/15{background-color:rgb(46 125 50 / 0.15)}.bg-respire-leaf\/30{background-color:rgb(46 125 50 / 0.3)}.bg-respire-leafBright{--tw-bg-opacity:1;background-color:rgb(104 159 56 / var(--tw-bg-opacity, 1))}.bg-respire-sage{--tw-bg-opacity:1;background-color:rgb(244 249 246 / var(--tw-bg-opacity, 1))}.bg-respire-sage\/70{background-color:rgb(244 249 246 / 0.7)}.bg-respire-sage\/80{background-color:rgb(244 249 246 / 0.8)}.bg-respire-teal{--tw-bg-opacity:1;background-color:rgb(15 61 62 / var(--tw-bg-opacity, 1))}.bg-respire-teal\/10{background-color:rgb(15 61 62 / 0.1)}.bg-respire-tealDark{--tw-bg-opacity:1;background-color:rgb(9 40 41 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-50\/80{background-color:rgb(240 249 255 / 0.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-tr{background-image:linear-gradient(to top right, var(--tw-gradient-stops))}.from-respire-leaf{--tw-gradient-from:#2E7D32 var(--tw-gradient-from-position);--tw-gradient-to:rgb(46 125 50 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-respire-leaf\/20{--tw-gradient-from:rgb(46 125 50 / 0.2) var(--tw-gradient-from-position);--tw-gradient-to:rgb(46 125 50 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-50{--tw-gradient-from:#f0f9ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(240 249 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-respire-breezeLight\/20{--tw-gradient-to:rgb(79 195 247 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(79 195 247 / 0.2) var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-respire-breeze{--tw-gradient-to:#0288D1 var(--tw-gradient-to-position)}.to-respire-sage{--tw-gradient-to:#F4F9F6 var(--tw-gradient-to-position)}.to-respire-teal\/10{--tw-gradient-to:rgb(15 61 62 / 0.1) var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-10{padding-bottom:2.5rem}.pb-20{padding-bottom:5rem}.pb-5{padding-bottom:1.25rem}.pb-6{padding-bottom:1.5rem}.pt-10{padding-top:2.5rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.font-display{font-family:Fraunces, serif}.font-sans{font-family:Plus Jakarta Sans, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.12\]{line-height:1.12}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-respire-breeze{--tw-text-opacity:1;color:rgb(2 136 209 / var(--tw-text-opacity, 1))}.text-respire-breezeLight{--tw-text-opacity:1;color:rgb(79 195 247 / var(--tw-text-opacity, 1))}.text-respire-leaf{--tw-text-opacity:1;color:rgb(46 125 50 / var(--tw-text-opacity, 1))}.text-respire-teal{--tw-text-opacity:1;color:rgb(15 61 62 / var(--tw-text-opacity, 1))}.text-respire-tealLight{--tw-text-opacity:1;color:rgb(26 86 88 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-10{opacity:0.1}.opacity-70{opacity:0.7}.opacity-80{opacity:0.8}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-soft{--tw-shadow:0 10px 40px -10px rgba(15, 61, 62, 0.08);--tw-shadow-colored:0 10px 40px -10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.blur-2xl{--tw-blur:blur(40px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-3xl{--tw-blur:blur(64px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-respire-leaf *::selection{--tw-bg-opacity:1;background-color:rgb(46 125 50 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-respire-leaf::selection{--tw-bg-opacity:1;background-color:rgb(46 125 50 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-respire-teal\/30:hover{border-color:rgb(15 61 62 / 0.3)}.hover\:bg-respire-breeze:hover{--tw-bg-opacity:1;background-color:rgb(2 136 209 / var(--tw-bg-opacity, 1))}.hover\:bg-respire-leaf:hover{--tw-bg-opacity:1;background-color:rgb(46 125 50 / var(--tw-bg-opacity, 1))}.hover\:bg-respire-leafBright:hover{--tw-bg-opacity:1;background-color:rgb(104 159 56 / var(--tw-bg-opacity, 1))}.hover\:bg-respire-sage:hover{--tw-bg-opacity:1;background-color:rgb(244 249 246 / var(--tw-bg-opacity, 1))}.hover\:bg-respire-teal:hover{--tw-bg-opacity:1;background-color:rgb(15 61 62 / var(--tw-bg-opacity, 1))}.hover\:bg-respire-tealDark:hover{--tw-bg-opacity:1;background-color:rgb(9 40 41 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/15:hover{background-color:rgb(255 255 255 / 0.15)}.hover\:text-respire-breeze:hover{--tw-text-opacity:1;color:rgb(2 136 209 / var(--tw-text-opacity, 1))}.hover\:text-respire-leaf:hover{--tw-text-opacity:1;color:rgb(46 125 50 / var(--tw-text-opacity, 1))}.hover\:text-respire-teal:hover{--tw-text-opacity:1;color:rgb(15 61 62 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:shadow:hover{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-soft:hover{--tw-shadow:0 10px 40px -10px rgba(15, 61, 62, 0.08);--tw-shadow-colored:0 10px 40px -10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-respire-teal:focus{--tw-border-opacity:1;border-color:rgb(15 61 62 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-respire-teal\/10:focus{--tw-ring-color:rgb(15 61 62 / 0.1)}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline-flex{display:inline-flex}.sm\:w-64{width:16rem}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-10{padding:2.5rem}.sm\:p-12{padding:3rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[1\.65rem\]{font-size:1.65rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:col-span-3{grid-column:span 3 / span 3}.md\:col-span-4{grid-column:span 4 / span 4}.md\:col-span-5{grid-column:span 5 / span 5}.md\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:mx-0{margin-left:0px;margin-right:0px}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:max-w-none{max-width:none}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:justify-start{justify-content:flex-start}.lg\:gap-10{gap:2.5rem}.lg\:gap-12{gap:3rem}.lg\:gap-14{gap:3.5rem}.lg\:p-12{padding:3rem}.lg\:p-16{padding:4rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:pb-28{padding-bottom:7rem}.lg\:pt-16{padding-top:4rem}.lg\:text-left{text-align:left}.lg\:text-6xl{font-size:3.75rem;line-height:1}.lg\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style></head>
-<body class="bg-white text-slate-800 antialiased selection:bg-respire-leaf selection:text-white">
-
-  <!-- =====================================================================
-       NAVIGATION BAR
-  ====================================================================== -->
-  <header class="sticky top-0 z-50 glass-nav border-b border-respire-teal/10 transition-all">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        
-        <!-- Brand Logo (RespireEasy Emblem) -->
-        <a href="#" class="flex items-center gap-3 group focus:outline-none">
-          <div class="w-12 h-12 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
-            <svg viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-              <defs>
-                <linearGradient id="windGradNav" x1="8" y1="68" x2="72" y2="88" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#4DA68A"></stop>
-                  <stop offset="55%" stop-color="#38A3A5"></stop>
-                  <stop offset="100%" stop-color="#4FC3F7"></stop>
-                </linearGradient>
-                <linearGradient id="leafGradNav" x1="84" y1="46" x2="128" y2="96" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#8BC34A"></stop>
-                  <stop offset="55%" stop-color="#2E7D32"></stop>
-                  <stop offset="100%" stop-color="#14452F"></stop>
-                </linearGradient>
-              </defs>
-              <!-- Outer Framing Arc -->
-              <path d="M36 58 C35 32, 51 18, 66 15" stroke="#14452F" stroke-width="4.5" stroke-linecap="round"></path>
-              <path d="M80 15 C96 18, 110 33, 108 54" stroke="#14452F" stroke-width="4.5" stroke-linecap="round"></path>
-              <path d="M56 96 C68 103, 82 101, 92 93" stroke="#14452F" stroke-width="4.5" stroke-linecap="round"></path>
-              <!-- Trachea with Upward Arrow -->
-              <polygon points="73,5 63,21 83,21" fill="#14452F"></polygon>
-              <rect x="70.5" y="19" width="5" height="25" fill="#14452F"></rect>
-              <!-- Left Lung -->
-              <path d="M68 35 C52 35, 45 50, 45 67 C53 64, 60 62, 68 60 Z" fill="#14452F"></path>
-              <path d="M67 48 L54 44 M65 54 L52 56 M59 47 L56 39" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
-              <!-- Right Lung -->
-              <path d="M78 35 C94 35, 101 50, 101 68 C95 76, 89 81, 86 80 C81 75, 78 67, 78 59 Z" fill="#14452F"></path>
-              <path d="M79 48 L92 44 M81 55 L94 57 M87 47 L90 39 M86 56 L90 65" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
-              <!-- Flowing Wind Waves -->
-              <path d="M15 69 C32 54, 51 74, 71 53 C64 71, 43 66, 15 69 Z" fill="url(#windGradNav)"></path>
-              <path d="M8 83 C29 64, 53 88, 75 64 C68 86, 42 80, 8 83 Z" fill="url(#windGradNav)"></path>
-              <path d="M33 86 L47 96 L40 86 Z" fill="#4FC3F7"></path>
-              <!-- Botanical Green Leaf -->
-              <path d="M86 90 C85 65, 105 56, 128 43 C130 72, 117 94, 89 92 C100 81, 113 69, 121 55 C109 66, 97 78, 86 90 Z" fill="url(#leafGradNav)"></path>
-            </svg>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-sans font-extrabold text-xl tracking-tight text-respire-teal leading-none">RESPIRE EASY</span>
-            <span class="text-[11px] font-medium text-respire-tealLight tracking-wide mt-1">Where environmentalism meets human care</span>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-600">
-          <a href="#vision" class="hover:text-respire-teal transition-colors">Our Vision</a>
-          <a href="#green-barriers" class="hover:text-respire-teal transition-colors">Green Barriers</a>
-          <a href="#care-kit" class="hover:text-respire-teal transition-colors">The Care Kit</a>
-          <a href="#first-aid" class="hover:text-respire-teal transition-colors">First-Aid Education</a>
-          <a href="#founder" class="hover:text-respire-teal transition-colors">Founder's Story</a>
-        </nav>
-
-        <!-- Desktop CTA & Mobile Menu Toggle -->
-        <div class="flex items-center gap-3">
-          <a href="#partner" class="hidden sm:inline-flex items-center gap-2 bg-respire-teal hover:bg-respire-tealDark text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all">
-            <span>Partner With Us</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-          </a>
-          <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-xl text-respire-teal hover:bg-respire-sage transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" aria-hidden="true" class="lucide lucide-menu w-6 h-6"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
-          </button>
-        </div>
+<section class="hero">
+  <div class="wrap split">
+    <div>
+      <p class="pill"><span class="dot"></span>Respiratory Health &amp; Environmental Care • Kenya</p>
+      <h1>Where Environmentalism Meets <em>Human Care.</em></h1>
+      <p class="lead">RespireEasy champions respiratory health by tackling air pollution at its root and bridging the emergency care gap for students, underserved dispensaries and vulnerable communities across Kenya.</p>
+      <div class="actions">
+        <a class="btn big" href="#vision">Explore Our Advocacy <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="btn big ghost" href="#partner">Partner With RespireEasy</a>
+      </div>
+      <ul class="badges">
+        <li><b>Clean Air</b>Botanical Barriers</li>
+        <li><b>Care Kits</b>Emergency Relief</li>
+        <li><b>First Aid</b>School &amp; Community</li>
+      </ul>
+    </div>
+    <div class="card crest">
+      <p class="tag">Holistic Respiratory Movement</p>
+      <svg class="crest-logo float"><use href="#logo"/></svg>
+      <p class="wordmark">RESPIRE EASY</p>
+      <p>Where environmentalism meets human care</p>
+      <div class="two">
+        <div class="mini"><b class="green">PREVENTION</b>Purifying polluted air around schools &amp; communities.</div>
+        <div class="mini blue-bg"><b class="blue">PROTECTION</b>Equipping health corners &amp; empowering first responders.</div>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- Mobile Dropdown Navigation -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
-      <a href="#vision" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-respire-sage hover:text-respire-teal">Our Vision &amp; Mission</a>
-      <a href="#green-barriers" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-respire-sage hover:text-respire-teal">Botanical Green Barriers</a>
-      <a href="#care-kit" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-respire-sage hover:text-respire-teal">The RespireEasy Care Kit</a>
-      <a href="#first-aid" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-respire-sage hover:text-respire-teal">Respiratory First-Aid</a>
-      <a href="#founder" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-respire-sage hover:text-respire-teal">Founder's Story</a>
-      <div class="pt-2 px-2">
-        <a href="#partner" class="mobile-nav-link flex items-center justify-center gap-2 w-full bg-respire-teal text-white font-semibold py-3 rounded-xl">
-          <span>Join the Movement</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart-handshake" aria-hidden="true" class="lucide lucide-heart-handshake w-4 h-4"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"></path></svg>
-        </a>
+<section id="vision">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Why RespireEasy Exists</p>
+      <h2>Clean Air and Emergency Care Must Coexist</h2>
+      <p>Air pollution is a major trigger of asthma, bronchitis and chronic respiratory distress, yet millions face these crises without clean air buffers, basic inhalers or bystanders trained in first aid. RespireEasy addresses both sides of the breath.</p>
+    </div>
+    <div class="three">
+      <article class="card sage lift reveal">
+        <span class="icon solid-green"><svg class="i"><use href="#i-leaf"/></svg></span>
+        <p class="eyebrow">01 • Prevention</p>
+        <h3>Botanical Air-Purifying Green Barriers</h3>
+        <p>Dense, indigenous green barriers around high-risk school zones and polluted neighbourhoods filter dust, absorb emissions and create cleaner breathing corridors.</p>
+        <a class="more" href="#green-barriers">How barriers work →</a>
+      </article>
+      <article class="card sage lift reveal">
+        <span class="icon solid-blue"><svg class="i"><use href="#i-heart"/></svg></span>
+        <p class="eyebrow blue">02 • Bridging the Care Gap</p>
+        <h3>Equipping Schools, Dispensaries &amp; Families</h3>
+        <p>With healthcare partners, we supply school health corners, community dispensaries and patients with inhalers, spacers, masks and care kits.</p>
+        <a class="more" href="#care-kit">Inspect the Care Kit →</a>
+      </article>
+      <article class="card sage lift reveal">
+        <span class="icon solid-teal"><svg class="i"><use href="#i-cap"/></svg></span>
+        <p class="eyebrow teal">03 • Empowerment</p>
+        <h3>Life-Saving Respiratory First Aid</h3>
+        <p>We train teachers, students and caregivers to respond calmly and quickly during an acute breathing crisis.</p>
+        <a class="more" href="#first-aid">View First-Aid Guide →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="green-barriers" class="sage">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Nature-Based Air Defense</p>
+      <h2>Why Natural Botanical Green Barriers?</h2>
+      <p>Schools near busy roads, industrial corridors and dusty grounds expose children's developing lungs to pollutants every day. Layered planting creates a living shield.</p>
+      <div class="row card">
+        <span class="icon soft-green"><svg class="i"><use href="#i-wind"/></svg></span>
+        <div><h4>Traps Particulate Matter (PM2.5 &amp; PM10)</h4><p>Textured, dense foliage captures dust, soot and exhaust particles before they are inhaled.</p></div>
+      </div>
+      <div class="row card">
+        <span class="icon soft-blue"><svg class="i"><use href="#i-shield"/></svg></span>
+        <div><h4>Deflects &amp; Disperses Roadside Emissions</h4><p>Hedge-and-tree combinations act as windbreaks, redirecting and diluting exhaust.</p></div>
+      </div>
+      <div class="row card">
+        <span class="icon soft-teal"><svg class="i"><use href="#i-sun"/></svg></span>
+        <div><h4>Cools Microclimates &amp; Reduces Triggers</h4><p>Barriers moderate heat and dust, shade classrooms and build environmental stewardship.</p></div>
       </div>
     </div>
-  </header>
+    <figure class="card reveal">
+      <h3>How a Green Barrier Protects</h3>
+      <svg class="diagram" viewBox="0 0 500 260" role="img" aria-label="A green barrier between a road and a school">
+        <path fill="#D8E8DF" d="M0 210h500v50H0z"/><path fill="#475569" d="M0 210h130v14H0z"/>
+        <rect x="18" y="181" width="75" height="24" rx="6" fill="#334155"/><rect x="30" y="169" width="44" height="16" rx="4" fill="#64748B"/>
+        <circle cx="36" cy="205" r="7" fill="#0F172A"/><circle cx="76" cy="205" r="7" fill="#0F172A"/>
+        <path d="M102 187q21-4 38-12M106 197q20-2 38-8" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4"/>
+        <g fill="#388E3C"><circle cx="165" cy="195" r="22"/><circle cx="150" cy="200" r="16"/></g>
+        <path fill="#5D4037" d="M206 155h8v55h-8z"/><g fill="#2E7D32"><circle cx="210" cy="145" r="32"/><circle cx="192" cy="160" r="24"/></g><circle cx="228" cy="158" r="24" fill="#689F38"/>
+        <path fill="#4E342E" d="M272 110h12v100h-12z"/><circle cx="278" cy="92" r="46" fill="#1B5E20"/><g fill="#2E7D32"><circle cx="248" cy="112" r="34"/><circle cx="308" cy="112" r="34"/></g><circle cx="278" cy="68" r="30" fill="#689F38"/>
+        <path class="flow" d="M338 125c30-10 55 5 85-5M333 155c30-10 55 5 85-5" fill="none" stroke="#0288D1" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 8"/>
+        <path d="m430 145-45 25h90z" fill="#0F3D3E"/><path d="M395 170h70v40h-70z" fill="#fff" stroke="#0F3D3E" stroke-width="2"/><path d="M422 187h16v23h-16z" fill="#4FC3F7"/>
+        <g font-size="10" font-weight="700" text-anchor="middle" fill="#0F3D3E"><text x="60" y="242">POLLUTION ZONE</text><text x="235" y="242">GREEN BARRIER</text><text x="430" y="242">PROTECTED SCHOOL</text></g>
+      </svg>
+      <div class="three tight">
+        <div class="mini"><b>Tier 1</b>Low dust-trapping shrubs</div>
+        <div class="mini"><b>Tier 2</b>Dense evergreen hedges</div>
+        <div class="mini"><b>Tier 3</b>Air-purifying canopy trees</div>
+      </div>
+    </figure>
+  </div>
+</section>
 
-  <!-- =====================================================================
-       HERO SECTION
-  ====================================================================== -->
-  <section class="hero-gradient relative overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-28">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-        
-        <!-- Left Content Column -->
-        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-          <!-- Grassroots Initiative Pill -->
-          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-respire-teal/15 shadow-sm">
-            <span class="w-2.5 h-2.5 rounded-full bg-respire-leaf animate-pulse"></span>
-            <span class="text-xs sm:text-sm font-bold tracking-wide text-respire-teal uppercase">
-              Respiratory Health &amp; Environmental Care • Founded by Rebeccah Atang'a
-            </span>
-          </div>
-
-          <!-- Main Headline -->
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-respire-teal tracking-tight leading-[1.12]">
-            Where Environmentalism Meets <span class="text-transparent bg-clip-text bg-gradient-to-r from-respire-leaf to-respire-breeze">Human Care.</span>
-          </h1>
-
-          <!-- Subheadline -->
-          <p class="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-            RespireEasy champions respiratory health by tackling air pollution at its root and bridging the emergency care gap for students, underserved dispensaries, and vulnerable communities across Kenya.
-          </p>
-
-          <!-- Dual CTAs -->
-          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-            <a href="#vision" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-respire-teal hover:bg-respire-tealDark text-white font-semibold px-7 py-4 rounded-2xl shadow-soft transition-all hover:-translate-y-0.5">
-              <span>Explore Our Advocacy</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="compass" aria-hidden="true" class="lucide lucide-compass w-5 h-5 text-respire-breezeLight"><circle cx="12" cy="12" r="10"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path></svg>
-            </a>
-            <a href="#partner" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-respire-sage text-respire-teal border-2 border-respire-teal/15 font-semibold px-7 py-4 rounded-2xl transition-all">
-              <span>Partner With RespireEasy</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles w-5 h-5 text-respire-leaf"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
-            </a>
-          </div>
-
-          <!-- Three Core Focus Micro-Badges -->
-          <div class="pt-6 border-t border-respire-teal/10 grid grid-cols-3 gap-4 max-w-xl mx-auto lg:mx-0 text-left">
-            <div class="flex items-start gap-2.5">
-              <div class="p-2 rounded-lg bg-respire-leaf/10 text-respire-leaf mt-0.5">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trees" aria-hidden="true" class="lucide lucide-trees w-4 h-4"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0"></path><path d="M7 16v6"></path><path d="M13 19v3"></path><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"></path></svg>
-              </div>
-              <div>
-                <p class="text-xs font-bold text-respire-teal">Clean Air</p>
-                <p class="text-xs text-slate-500">Botanical Barriers</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-2.5">
-              <div class="p-2 rounded-lg bg-respire-breeze/10 text-respire-breeze mt-0.5">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="briefcase-medical" aria-hidden="true" class="lucide lucide-briefcase-medical w-4 h-4"><path d="M12 11v4"></path><path d="M14 13h-4"></path><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><path d="M18 6v14"></path><path d="M6 6v14"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
-              </div>
-              <div>
-                <p class="text-xs font-bold text-respire-teal">Care Kits</p>
-                <p class="text-xs text-slate-500">Emergency Relief</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-2.5">
-              <div class="p-2 rounded-lg bg-respire-teal/10 text-respire-teal mt-0.5">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="book-open-check" aria-hidden="true" class="lucide lucide-book-open-check w-4 h-4"><path d="M12 5v16"></path><path d="m16 12 2 2 4-4"></path><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344"></path></svg>
-              </div>
-              <div>
-                <p class="text-xs font-bold text-respire-teal">First Aid</p>
-                <p class="text-xs text-slate-500">School &amp; Community</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Visual Showcase Card -->
-        <div class="lg:col-span-5">
-          <div class="relative mx-auto max-w-md lg:max-w-none">
-            <!-- Decorative Ambient Glow -->
-            <div class="absolute -inset-4 bg-gradient-to-tr from-respire-leaf/20 via-respire-breezeLight/20 to-respire-teal/10 rounded-[2.5rem] blur-2xl"></div>
-            
-            <!-- Main Brand Crest Card -->
-            <div class="relative bg-white rounded-[2rem] p-8 sm:p-10 shadow-soft border border-respire-teal/10 text-center">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-respire-sage text-respire-teal text-xs font-semibold mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" aria-hidden="true" class="lucide lucide-shield-check w-3.5 h-3.5 text-respire-leaf"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
-                <span>Holistic Respiratory Movement</span>
-              </div>
-              
-              <!-- Full High-Resolution Vector Logo -->
-              <div class="w-56 sm:w-64 mx-auto animate-float">
-                <svg viewBox="0 0 360 235" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
-                  <defs>
-                    <linearGradient id="windGradHero" x1="65" y1="95" x2="178" y2="125" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#4DA68A"></stop>
-                      <stop offset="55%" stop-color="#38A3A5"></stop>
-                      <stop offset="100%" stop-color="#4FC3F7"></stop>
-                    </linearGradient>
-                    <linearGradient id="leafGradHero" x1="190" y1="65" x2="265" y2="145" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#8BC34A"></stop>
-                      <stop offset="55%" stop-color="#2E7D32"></stop>
-                      <stop offset="100%" stop-color="#14452F"></stop>
-                    </linearGradient>
-                  </defs>
-                  
-                  <!-- Logo Icon Group -->
-                  <g transform="translate(105, 10)">
-                    <!-- Framing Arc -->
-                    <path d="M36 62 C35 34, 51 18, 67 15" stroke="#14452F" stroke-width="5" stroke-linecap="round"></path>
-                    <path d="M84 15 C101 18, 115 34, 113 57" stroke="#14452F" stroke-width="5" stroke-linecap="round"></path>
-                    <path d="M56 107 C70 114, 85 112, 96 103" stroke="#14452F" stroke-width="5" stroke-linecap="round"></path>
-                    
-                    <!-- Trachea Upward Arrow -->
-                    <polygon points="76,4 66,21 86,21" fill="#14452F"></polygon>
-                    <rect x="73" y="19" width="6" height="28" fill="#14452F"></rect>
-                    
-                    <!-- Left Lung -->
-                    <path d="M70 36 C53 36, 45 53, 45 73 C53 69, 61 67, 70 65 Z" fill="#14452F"></path>
-                    <path d="M69 51 L55 47 M67 57 L53 59 M61 49 L58 41" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
-                    
-                    <!-- Right Lung -->
-                    <path d="M82 36 C99 36, 107 53, 107 74 C100 82, 94 88, 91 87 C85 82, 82 73, 82 64 Z" fill="#14452F"></path>
-                    <path d="M83 51 L97 47 M85 58 L99 60 M91 49 L94 41 M90 59 L94 69" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
-                    
-                    <!-- Wind Waves -->
-                    <path d="M12 75 C31 59, 52 80, 74 58 C66 78, 43 72, 12 75 Z" fill="url(#windGradHero)"></path>
-                    <path d="M4 90 C26 70, 53 96, 78 69 C71 94, 42 88, 4 90 Z" fill="url(#windGradHero)"></path>
-                    <path d="M32 94 L47 104 L40 94 Z" fill="#4FC3F7"></path>
-                    
-                    <!-- Botanical Leaf -->
-                    <path d="M91 99 C90 71, 112 61, 138 47 C140 80, 126 104, 95 101 C106 90, 120 76, 130 61 C117 72, 103 85, 91 99 Z" fill="url(#leafGradHero)"></path>
-                  </g>
-
-                  <!-- Brand Wordmark -->
-                  <text x="180" y="168" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="34" letter-spacing="1.5" fill="#14452F">RESPIRE EASY</text>
-                  <text x="180" y="195" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="13.5" fill="#1A5658">Where environmentalism meets human care</text>
-                </svg>
-              </div>
-
-              <!-- Bottom Dual Pillar Summary inside Card -->
-              <div class="mt-4 pt-6 border-t border-slate-100 grid grid-cols-2 gap-3 text-left">
-                <div class="p-3.5 rounded-2xl bg-respire-sage/80 border border-respire-leaf/15">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-respire-leaf block mb-1">Prevention</span>
-                  <p class="text-xs font-medium text-respire-teal leading-snug">Purifying polluted air around schools &amp; communities.</p>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-sky-50/80 border border-respire-breeze/15">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-respire-breeze block mb-1">Protection</span>
-                  <p class="text-xs font-medium text-respire-teal leading-snug">Equipping health corners &amp; empowering first responders.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
+<section id="care-kit">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow blue">Direct Human Care</p>
+      <h2>Equipping Health Corners, Dispensaries &amp; Individuals in Need</h2>
+      <p>For a student having an asthma flare-up in class, or a grandmother living with chronic respiratory illness on a tight budget, quick access to basic supplies saves lives. Explore the <strong>RespireEasy Care Kit</strong>.</p>
+    </div>
+    <div class="card sage explorer reveal">
+      <div class="kit-list">
+        <button type="button" data-kit="inhaler" aria-pressed="true"><svg class="i"><use href="#i-wind"/></svg>Salbutamol Reliever Inhaler</button>
+        <button type="button" data-kit="spacer" aria-pressed="false"><svg class="i"><use href="#i-spacer"/></svg>Inhalation Spacer Chamber</button>
+        <button type="button" data-kit="masks" aria-pressed="false"><svg class="i"><use href="#i-shield"/></svg>Medical Protective Face Masks</button>
+        <button type="button" data-kit="medicine" aria-pressed="false"><svg class="i"><use href="#i-pill"/></svg>Essential Respiratory Medicines</button>
+        <button type="button" data-kit="hygiene" aria-pressed="false"><svg class="i"><use href="#i-spark"/></svg>Sterile Wipes &amp; Sanitizer</button>
+        <button type="button" data-kit="booklet" aria-pressed="false"><svg class="i"><use href="#i-book"/></svg>RespireEasy Booklet</button>
+      </div>
+      <div class="card" aria-live="polite">
+        <span class="icon solid-teal"><svg class="i"><use id="kit-icon" href="#i-wind"/></svg></span>
+        <p class="eyebrow blue" id="kit-badge">Emergency Relief Core</p>
+        <h3 id="kit-title">Salbutamol Reliever Inhaler</h3>
+        <p id="kit-desc">A fast-acting bronchodilator that relaxes tightened airway muscles within minutes during an asthma attack or severe bronchitis episode, bridging the gap until medical care.</p>
+        <div class="mini"><b>COMMUNITY IMPACT</b><span id="kit-impact">Equips school health corners and low-income patients, helping prevent avoidable hospital visits and missed school days.</span></div>
+        <p class="deploy">School Health Corners • Community Dispensaries • Underserved Families</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- =====================================================================
-       VISION, MISSION & CORE PILLARS OVERVIEW
-  ====================================================================== -->
-  <section id="vision" class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center mb-16">
-        <span class="text-xs font-bold uppercase tracking-widest text-respire-leaf">Why RespireEasy Exists</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-respire-teal mt-2 mb-4">
-          Clean Air and Emergency Care Must Coexist
-        </h2>
-        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-          Air pollution is one of the primary environmental triggers behind asthma, bronchitis, and chronic respiratory distress—yet millions face these crises without clean air buffers, basic inhalers, or bystanders trained in first aid. RespireEasy addresses both sides of the breath.
-        </p>
+<section id="first-aid" class="dark">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow light">Bridging the Knowledge Gap</p>
+      <h2>Why Respiratory First Aid Is a Matter of Life and Breath</h2>
+      <p>Preventable respiratory tragedies happen when a teacher, classmate, parent or neighbour does not recognise the warning signs or know what to do in the first critical minutes.</p>
+      <div class="glass"><h4>Our Educational Curriculum</h4><p>With certified healthcare professionals and partner institutions, we turn bystanders into confident first responders.</p></div>
+    </div>
+    <div class="card reveal">
+      <h3>4 Steps During an Acute Breathing Crisis</h3>
+      <ol class="steps">
+        <li><h4>Sit Upright &amp; Stay Calm</h4><p>Help them sit comfortably upright, never flat. Reassure them, as panic tightens chest muscles.</p></li>
+        <li><h4>Use the Reliever Inhaler</h4><p>Assist with their inhaler, ideally through a spacer, following their action plan or school protocol.</p></li>
+        <li><h4>Clear Air &amp; Loosen Clothing</h4><p>Move away from smoke, dust or crowds. Loosen collars, ties and scarves.</p></li>
+        <li><h4>Escalate to Medical Care</h4><p>If breathing does not improve within minutes, speech is difficult or lips turn bluish, seek urgent care immediately while continuing reliever puffs.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="founder">
+  <div class="wrap">
+    <div class="card sage split reveal">
+      <div class="quote">
+        <p class="eyebrow light">Founder's Conviction</p>
+        <blockquote>“Environmental care and human care are not separate causes—when we protect the air around our schools and communities, we protect every breath a child takes.”</blockquote>
+        <p><b>Rebeccah Atang'a</b><br>Founder, RespireEasy Initiative</p>
       </div>
-
-      <!-- 3-Column Pillar Cards -->
-      <div class="grid md:grid-cols-3 gap-8">
-        <!-- Pillar 1 -->
-        <div class="bg-respire-sage rounded-3xl p-8 border border-respire-teal/10 hover:shadow-soft transition-all flex flex-col justify-between">
-          <div>
-            <div class="w-14 h-14 rounded-2xl bg-respire-leaf text-white flex items-center justify-center mb-6 shadow-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sprout" aria-hidden="true" class="lucide lucide-sprout w-7 h-7"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></svg>
-            </div>
-            <span class="text-xs font-bold uppercase tracking-wider text-respire-leaf">Pillar 01 • Environmental Prevention</span>
-            <h3 class="font-display text-xl font-bold text-respire-teal mt-1.5 mb-3">
-              Botanical Air-Purifying Green Barriers
-            </h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
-              We establish dense, indigenous botanical green barriers around high-risk school zones and heavily polluted neighborhoods to naturally filter particulate dust, absorb urban emissions, and create cleaner breathing corridors.
-            </p>
-          </div>
-          <a href="#green-barriers" class="inline-flex items-center gap-1.5 text-sm font-bold text-respire-teal mt-6 hover:text-respire-leaf transition-colors">
-            <span>How Green Barriers Work</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4"><path d="m9 18 6-6-6-6"></path></svg>
-          </a>
-        </div>
-
-        <!-- Pillar 2 -->
-        <div class="bg-respire-sage rounded-3xl p-8 border border-respire-teal/10 hover:shadow-soft transition-all flex flex-col justify-between">
-          <div>
-            <div class="w-14 h-14 rounded-2xl bg-respire-breeze text-white flex items-center justify-center mb-6 shadow-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart-pulse" aria-hidden="true" class="lucide lucide-heart-pulse w-7 h-7"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path></svg>
-            </div>
-            <span class="text-xs font-bold uppercase tracking-wider text-respire-breeze">Pillar 02 • Bridging the Care Gap</span>
-            <h3 class="font-display text-xl font-bold text-respire-teal mt-1.5 mb-3">
-              Equipping Schools, Dispensaries &amp; Families
-            </h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
-              In partnership with healthcare organizations and institutions, we equip school health corners, underprivileged community dispensaries, and financially constrained patients with inhalers, spacers, masks, and essential care kits.
-            </p>
-          </div>
-          <a href="#care-kit" class="inline-flex items-center gap-1.5 text-sm font-bold text-respire-teal mt-6 hover:text-respire-breeze transition-colors">
-            <span>Inspect the Care Kit</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4"><path d="m9 18 6-6-6-6"></path></svg>
-          </a>
-        </div>
-
-        <!-- Pillar 3 -->
-        <div class="bg-respire-sage rounded-3xl p-8 border border-respire-teal/10 hover:shadow-soft transition-all flex flex-col justify-between">
-          <div>
-            <div class="w-14 h-14 rounded-2xl bg-respire-teal text-white flex items-center justify-center mb-6 shadow-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="graduation-cap" aria-hidden="true" class="lucide lucide-graduation-cap w-7 h-7"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg>
-            </div>
-            <span class="text-xs font-bold uppercase tracking-wider text-respire-tealLight">Pillar 03 • Community Empowerment</span>
-            <h3 class="font-display text-xl font-bold text-respire-teal mt-1.5 mb-3">
-              Life-Saving Respiratory First Aid
-            </h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
-              Countless lives are lost simply because those nearby do not know what to do during an acute breathing crisis. Alongside health partners, we train teachers, students, and caregivers in calm, rapid respiratory first aid.
-            </p>
-          </div>
-          <a href="#first-aid" class="inline-flex items-center gap-1.5 text-sm font-bold text-respire-teal mt-6 hover:text-respire-leaf transition-colors">
-            <span>View First-Aid Guide</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4"><path d="m9 18 6-6-6-6"></path></svg>
-          </a>
-        </div>
+      <div>
+        <p class="eyebrow">My Story: Living With Bronchitis</p>
+        <h2>A Personal Journey Inspiring a Community Movement</h2>
+        <p>My name is <strong>Rebeccah Atang'a</strong>, and I founded <strong>RespireEasy</strong> out of my own lived experience fighting for breath.</p>
+        <p>Just before sitting for my national exams, I was diagnosed with <strong>bronchitis</strong>. It taught me that when you cannot breathe easily, everything else, your education, confidence and future, comes to a standstill.</p>
+        <p>It opened my eyes to two urgent realities. Air pollution and dust silently harm students and elders every day, and too many schools, dispensaries and families lack basic supplies and first-aid knowledge.</p>
+        <p><strong>I advocate for a future where no child has to choose between health and education, with cleaner air and immediate respiratory care.</strong></p>
+        <a class="more" href="#partner">Connect with Rebeccah →</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- =====================================================================
-       EDUCATIONAL DEEP DIVE 1: BOTANICAL GREEN BARRIERS
-  ====================================================================== -->
-  <section id="green-barriers" class="py-20 bg-respire-sage border-y border-respire-teal/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        
-        <!-- Left Educational Content -->
-        <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-respire-leaf/15 text-respire-leaf text-xs font-bold uppercase tracking-wider">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="leaf" aria-hidden="true" class="lucide lucide-leaf w-4 h-4"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"></path><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"></path></svg>
-            <span>Nature-Based Air Defense</span>
-          </div>
-          
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-respire-teal leading-tight">
-            Why Natural Botanical Air-Purifying Green Barriers?
-          </h2>
-          
-          <p class="text-slate-600 text-base leading-relaxed">
-            Schools near busy roads, industrial corridors, and unpaved dusty grounds expose children's developing lungs to harmful pollutants every single day. Planting dense, multi-layered botanical green barriers creates a living biological shield between pollution sources and human lungs.
-          </p>
-
-          <!-- Key Scientific/Practical Benefits List -->
-          <div class="space-y-4 pt-2">
-            <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-respire-teal/5 shadow-sm">
-              <div class="w-10 h-10 rounded-xl bg-respire-leaf/10 text-respire-leaf flex items-center justify-center flex-shrink-0 mt-0.5">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="wind" aria-hidden="true" class="lucide lucide-wind w-5 h-5"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"></path><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"></path><path d="M9.8 4.4A2 2 0 1 1 11 8H2"></path></svg>
-              </div>
-              <div>
-                <h4 class="font-bold text-respire-teal text-sm sm:text-base">Traps Particulate Matter (PM2.5 &amp; PM10)</h4>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                  Textured, waxy, and dense foliage physically captures airborne dust, soot, and exhaust particles on leaf surfaces before children and elders inhale them.
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-respire-teal/5 shadow-sm">
-              <div class="w-10 h-10 rounded-xl bg-respire-breeze/10 text-respire-breeze flex items-center justify-center flex-shrink-0 mt-0.5">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield" aria-hidden="true" class="lucide lucide-shield w-5 h-5"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
-              </div>
-              <div>
-                <h4 class="font-bold text-respire-teal text-sm sm:text-base">Deflects &amp; Disperses Roadside Emissions</h4>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                  Strategic hedge-and-tree combinations act as aerodynamic windbreaks, redirecting vehicle exhaust upward and diluting pollutant concentrations in schoolyards.
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-respire-teal/5 shadow-sm">
-              <div class="w-10 h-10 rounded-xl bg-respire-teal/10 text-respire-teal flex items-center justify-center flex-shrink-0 mt-0.5">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="thermometer-sun" aria-hidden="true" class="lucide lucide-thermometer-sun w-5 h-5"><path d="M12 2v2"></path><path d="M12 8a4 4 0 0 0-1.645 7.647"></path><path d="M2 12h2"></path><path d="M20 14.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m6.34 17.66-1.41 1.41"></path></svg>
-              </div>
-              <div>
-                <h4 class="font-bold text-respire-teal text-sm sm:text-base">Cools Microclimates &amp; Reduces Triggers</h4>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                  Extreme heat and dry dust trigger bronchospasms. Green barriers regulate local humidity, shade classrooms, and foster environmental stewardship among students.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Interactive Visual Diagram of a Green Barrier -->
-        <div class="lg:col-span-6">
-          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-respire-teal/10">
-            <div class="flex items-center justify-between mb-6">
-              <div>
-                <h3 class="font-display font-bold text-lg text-respire-teal">How a RespireEasy Green Barrier Protects</h3>
-                <p class="text-xs text-slate-500">Multi-tiered botanical filtration for high-risk school &amp; community zones</p>
-              </div>
-              <span class="px-3 py-1 rounded-full bg-respire-sage text-respire-leaf text-xs font-bold">Living Filter</span>
-            </div>
-
-            <!-- Custom SVG Architectural Diagram -->
-            <div class="rounded-2xl overflow-hidden bg-gradient-to-b from-sky-50 to-respire-sage border border-slate-100 p-4">
-              <svg viewBox="0 0 500 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
-                <!-- Sky & Ground -->
-                <rect x="0" y="210" width="500" height="50" fill="#D8E8DF"></rect>
-                <rect x="0" y="210" width="130" height="14" fill="#475569"></rect>
-                
-                <!-- Pollution Source (Road/Dust Left) -->
-                <g transform="translate(18, 165)">
-                  <rect x="0" y="16" width="75" height="24" rx="6" fill="#334155"></rect>
-                  <rect x="12" y="4" width="44" height="16" rx="4" fill="#64748B"></rect>
-                  <circle cx="18" cy="40" r="7" fill="#0F172A"></circle>
-                  <circle cx="58" cy="40" r="7" fill="#0F172A"></circle>
-                  <!-- Polluted Air Particles -->
-                  <circle cx="92" cy="24" r="3" fill="#94A3B8"></circle>
-                  <circle cx="105" cy="14" r="4" fill="#64748B"></circle>
-                  <circle cx="112" cy="30" r="2.5" fill="#94A3B8"></circle>
-                  <path d="M84 22 Q105 18 122 10" stroke="#64748B" stroke-width="2" stroke-dasharray="4 4"></path>
-                  <path d="M88 32 Q108 30 126 24" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4"></path>
-                </g>
-
-                <!-- Tier 1: Low Dense Shrubs -->
-                <circle cx="165" cy="195" r="22" fill="#388E3C"></circle>
-                <circle cx="185" cy="198" r="18" fill="#2E7D32"></circle>
-                <circle cx="150" cy="200" r="16" fill="#4CAF50"></circle>
-
-                <!-- Tier 2: Mid-Height Botanical Hedges -->
-                <rect x="206" y="155" width="8" height="55" rx="3" fill="#5D4037"></rect>
-                <circle cx="210" cy="145" r="32" fill="#2E7D32"></circle>
-                <circle cx="192" cy="158" r="24" fill="#388E3C"></circle>
-                <circle cx="228" cy="158" r="24" fill="#689F38"></circle>
-
-                <!-- Tier 3: Tall Canopy Trees -->
-                <rect x="272" y="110" width="12" height="100" rx="4" fill="#4E342E"></rect>
-                <circle cx="278" cy="92" r="46" fill="#1B5E20"></circle>
-                <circle cx="248" cy="112" r="34" fill="#2E7D32"></circle>
-                <circle cx="308" cy="112" r="34" fill="#388E3C"></circle>
-                <circle cx="278" cy="68" r="30" fill="#689F38"></circle>
-
-                <!-- Clean Air Flow Arrows (Right Side) -->
-                <path d="M335 125 C365 115, 390 130, 420 120" stroke="#0288D1" stroke-width="3" stroke-linecap="round"></path>
-                <polygon points="424,119 415,115 417,124" fill="#0288D1"></polygon>
-                <path d="M330 155 C360 145, 385 160, 415 150" stroke="#4FC3F7" stroke-width="3" stroke-linecap="round"></path>
-                <polygon points="419,149 410,145 412,154" fill="#4FC3F7"></polygon>
-
-                <!-- Protected School / Community Building (Right) -->
-                <g transform="translate(385, 145)">
-                  <polygon points="45,0 0,25 90,25" fill="#0F3D3E"></polygon>
-                  <rect x="10" y="25" width="70" height="40" fill="#FFFFFF" stroke="#0F3D3E" stroke-width="2"></rect>
-                  <rect x="37" y="42" width="16" height="23" fill="#4FC3F7"></rect>
-                  <rect x="18" y="34" width="12" height="12" fill="#E0F2FE"></rect>
-                  <rect x="60" y="34" width="12" height="12" fill="#E0F2FE"></rect>
-                </g>
-
-                <!-- Labels -->
-                <text x="55" y="242" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#475569">POLLUTION ZONE</text>
-                <text x="235" y="242" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#1B5E20">BOTANICAL GREEN BARRIER</text>
-                <text x="430" y="242" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#0F3D3E">PROTECTED SCHOOL</text>
-              </svg>
-            </div>
-
-            <!-- Bottom Key Takeaways -->
-            <div class="grid grid-cols-3 gap-3 mt-5 text-center">
-              <div class="p-3 rounded-xl bg-respire-sage">
-                <p class="font-sans font-bold text-respire-teal text-sm">Tier 1</p>
-                <p class="text-[11px] text-slate-600 mt-0.5">Low Dust-Trapping Shrubs</p>
-              </div>
-              <div class="p-3 rounded-xl bg-respire-sage">
-                <p class="font-sans font-bold text-respire-teal text-sm">Tier 2</p>
-                <p class="text-[11px] text-slate-600 mt-0.5">Dense Evergreen Hedges</p>
-              </div>
-              <div class="p-3 rounded-xl bg-respire-sage">
-                <p class="font-sans font-bold text-respire-teal text-sm">Tier 3</p>
-                <p class="text-[11px] text-slate-600 mt-0.5">Air-Purifying Canopy Trees</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
+<section id="partner" class="sage">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Collaborate With Us</p>
+      <h2>Join the Movement for Cleaner Air &amp; Healthier Lungs</h2>
+      <p>RespireEasy thrives through partnerships with healthcare institutions, schools, environmental organisations and supporters.</p>
     </div>
-  </section>
-
-  <!-- =====================================================================
-       EDUCATIONAL DEEP DIVE 2: BRIDGING THE GAP & THE RESPIREEASY CARE KIT
-  ====================================================================== -->
-  <section id="care-kit" class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Section Header -->
-      <div class="max-w-3xl mx-auto text-center mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-respire-breeze">Direct Human Care</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-respire-teal mt-2 mb-4">
-          Equipping Health Corners, Dispensaries &amp; Individuals in Need
-        </h2>
-        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-          For a student experiencing an asthma flare-up during class or an elderly grandmother struggling with chronic respiratory illness under financial constraints, immediate access to basic supplies saves lives. Through healthcare partnerships, RespireEasy equips school health corners, underserved community dispensaries, and vulnerable individuals with the <strong>RespireEasy Care Kit</strong>.
-        </p>
-      </div>
-
-      <!-- Interactive Care Kit Explorer -->
-      <div class="bg-respire-sage rounded-[2.25rem] p-6 sm:p-10 lg:p-12 border border-respire-teal/10 shadow-soft">
-        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          
-          <!-- Left: Item Selector Buttons -->
-          <div class="lg:col-span-5 space-y-3">
-            <div class="mb-4">
-              <h3 class="font-display text-xl font-bold text-respire-teal">Inside the RespireEasy Care Kit</h3>
-              <p class="text-xs sm:text-sm text-slate-600">Select each item below to explore how it supports a patient or school health corner:</p>
-            </div>
-
-            <button type="button" data-kit="inhaler" class="kit-item-btn active w-full flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 text-left transition-all cursor-pointer">
-              <div class="kit-icon-wrap w-11 h-11 rounded-xl bg-respire-breeze/10 text-respire-breeze flex items-center justify-center flex-shrink-0 transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="wind" aria-hidden="true" class="lucide lucide-wind w-5 h-5"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"></path><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"></path><path d="M9.8 4.4A2 2 0 1 1 11 8H2"></path></svg>
-              </div>
-              <div class="flex-1">
-                <p class="font-bold text-sm sm:text-base">Salbutamol Reliever Inhaler</p>
-                <p class="text-xs opacity-80">Rapid airway relaxation during acute attacks</p>
-              </div>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 opacity-70"><path d="m9 18 6-6-6-6"></path></svg>
-            </button>
-
-            <button type="button" data-kit="spacer" class="kit-item-btn w-full flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 text-left transition-all cursor-pointer hover:border-respire-teal/30">
-              <div class="kit-icon-wrap w-11 h-11 rounded-xl bg-respire-teal/10 text-respire-teal flex items-center justify-center flex-shrink-0 transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="cylinder" aria-hidden="true" class="lucide lucide-cylinder w-5 h-5"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path></svg>
-              </div>
-              <div class="flex-1">
-                <p class="font-bold text-sm sm:text-base">Inhalation Spacer Chamber</p>
-                <p class="text-xs opacity-80">Ensures effective delivery for children &amp; elders</p>
-              </div>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 opacity-70"><path d="m9 18 6-6-6-6"></path></svg>
-            </button>
-
-            <button type="button" data-kit="masks" class="kit-item-btn w-full flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 text-left transition-all cursor-pointer hover:border-respire-teal/30">
-              <div class="kit-icon-wrap w-11 h-11 rounded-xl bg-respire-leaf/10 text-respire-leaf flex items-center justify-center flex-shrink-0 transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-plus" aria-hidden="true" class="lucide lucide-shield-plus w-5 h-5"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="M9 12h6"></path><path d="M12 9v6"></path></svg>
-              </div>
-              <div class="flex-1">
-                <p class="font-bold text-sm sm:text-base">Medical Protective Face Masks</p>
-                <p class="text-xs opacity-80">Immediate barrier against dust, smoke &amp; triggers</p>
-              </div>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 opacity-70"><path d="m9 18 6-6-6-6"></path></svg>
-            </button>
-
-            <button type="button" data-kit="medicine" class="kit-item-btn w-full flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 text-left transition-all cursor-pointer hover:border-respire-teal/30">
-              <div class="kit-icon-wrap w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center flex-shrink-0 transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pill" aria-hidden="true" class="lucide lucide-pill w-5 h-5"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7"></path><path d="m8.5 8.5 7 7"></path></svg>
-              </div>
-              <div class="flex-1">
-                <p class="font-bold text-sm sm:text-base">Essential Respiratory Medicines</p>
-                <p class="text-xs opacity-80">Partner-guided symptom management supplies</p>
-              </div>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 opacity-70"><path d="m9 18 6-6-6-6"></path></svg>
-            </button>
-
-            <button type="button" data-kit="hygiene" class="kit-item-btn w-full flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 text-left transition-all cursor-pointer hover:border-respire-teal/30">
-              <div class="kit-icon-wrap w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center flex-shrink-0 transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles w-5 h-5"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
-              </div>
-              <div class="flex-1">
-                <p class="font-bold text-sm sm:text-base">Sterile Wipes &amp; Hand Sanitizer</p>
-                <p class="text-xs opacity-80">Safe, hygienic device care in any environment</p>
-              </div>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 opacity-70"><path d="m9 18 6-6-6-6"></path></svg>
-            </button>
-
-            <button type="button" data-kit="booklet" class="kit-item-btn w-full flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 text-left transition-all cursor-pointer hover:border-respire-teal/30">
-              <div class="kit-icon-wrap w-11 h-11 rounded-xl bg-respire-teal/10 text-respire-teal flex items-center justify-center flex-shrink-0 transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="book-open" aria-hidden="true" class="lucide lucide-book-open w-5 h-5"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"></path></svg>
-              </div>
-              <div class="flex-1">
-                <p class="font-bold text-sm sm:text-base">RespireEasy Booklet</p>
-                <p class="text-xs opacity-80">Clear step-by-step respiratory first-aid guide</p>
-              </div>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-4 h-4 opacity-70"><path d="m9 18 6-6-6-6"></path></svg>
-            </button>
-          </div>
-
-          <!-- Right: Dynamic Detail Display Card -->
-          <div class="lg:col-span-7">
-            <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-respire-teal/10 h-full flex flex-col justify-between">
-              <div>
-                <!-- Bag Visual Header -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b border-slate-100">
-                  <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-2xl bg-respire-teal text-white flex items-center justify-center">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="wind" aria-hidden="true" id="kit-detail-icon" class="lucide lucide-wind w-6 h-6 text-respire-breezeLight"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"></path><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"></path><path d="M9.8 4.4A2 2 0 1 1 11 8H2"></path></svg>
-                    </div>
-                    <div>
-                      <span id="kit-detail-badge" class="text-xs font-bold uppercase tracking-wider text-respire-breeze">Emergency Relief Core</span>
-                      <h4 id="kit-detail-title" class="font-display text-2xl font-bold text-respire-teal">Salbutamol Reliever Inhaler</h4>
-                    </div>
-                  </div>
-                  <span class="px-3 py-1 rounded-full bg-respire-sage text-respire-teal text-xs font-semibold">Included in Every Kit</span>
-                </div>
-
-                <!-- Dynamic Description -->
-                <p id="kit-detail-desc" class="text-slate-600 text-base leading-relaxed mb-6">
-                  A fast-acting bronchodilator inhaler that relaxes tightened airway muscles within minutes during an asthma attack or severe bronchitis episode. For students at school or community members far from a hospital, having an accessible reliever inhaler bridges the critical gap between symptom onset and medical care.
-                </p>
-
-                <!-- Dynamic Who It Helps Box -->
-                <div class="p-5 rounded-2xl bg-respire-sage/70 border border-respire-teal/10 space-y-2">
-                  <p class="text-xs font-bold uppercase tracking-wider text-respire-teal flex items-center gap-1.5">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="users" aria-hidden="true" class="lucide lucide-users w-4 h-4 text-respire-leaf"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg>
-                    <span>Community Impact</span>
-                  </p>
-                  <p id="kit-detail-impact" class="text-sm text-slate-700 leading-relaxed">
-                    Equips school health corners and low-income patients who cannot afford out-of-pocket emergency inhalers, preventing avoidable hospitalizations and missed school days.
-                  </p>
-                </div>
-              </div>
-
-              <!-- Where Kits Are Deployed -->
-              <div class="mt-8 pt-6 border-t border-slate-100 grid sm:grid-cols-3 gap-4">
-                <div class="flex items-center gap-2.5">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="school" aria-hidden="true" class="lucide lucide-school w-5 h-5 text-respire-leaf flex-shrink-0"><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M18 4.933V21"></path><path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6"></path><path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11"></path><path d="M6 4.933V21"></path><circle cx="12" cy="9" r="2"></circle></svg>
-                  <span class="text-xs font-semibold text-slate-700">School Health Corners</span>
-                </div>
-                <div class="flex items-center gap-2.5">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="building-2" aria-hidden="true" class="lucide lucide-building-2 w-5 h-5 text-respire-breeze flex-shrink-0"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg>
-                  <span class="text-xs font-semibold text-slate-700">Community Dispensaries</span>
-                </div>
-                <div class="flex items-center gap-2.5">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart-handshake" aria-hidden="true" class="lucide lucide-heart-handshake w-5 h-5 text-respire-teal flex-shrink-0"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"></path></svg>
-                  <span class="text-xs font-semibold text-slate-700">Underserved Families</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
+    <div class="split top">
+      <div class="reveal">
+        <div class="two">
+          <div class="card lift"><h4>Healthcare Partners</h4><p>Supply inhalers, nebulizers, medicines and certified trainers.</p></div>
+          <div class="card lift"><h4>Schools &amp; Educators</h4><p>Set up health corners, host workshops and plant barriers.</p></div>
+          <div class="card lift"><h4>Environmental Allies</h4><p>Contribute indigenous seedlings for pollution zones.</p></div>
+          <div class="card lift"><h4>Care Kit Sponsors</h4><p>Fund kits for patients and community dispensaries.</p></div>
+        </div>
+        <div class="actions">
+          <a class="btn ghost" href="tel:+254796555439"><svg class="i"><use href="#i-phone"/></svg>0796555439</a>
+          <a class="btn ghost" href="https://wa.me/254796555439" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-chat"/></svg>WhatsApp</a>
+          <a class="btn ghost" href="https://instagram.com/respireeasy" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-insta"/></svg>@respireeasy</a>
         </div>
       </div>
+      <form id="partner-form" class="card reveal">
+        <h3>Connect With RespireEasy</h3>
+        <label>Full name<input name="name" required maxlength="80" autocomplete="name" placeholder="e.g. Dr. Jane Kamau"></label>
+        <label>Phone or email<input name="contact" required maxlength="120" placeholder="0712 345 678 or email"></label>
+        <label>Area of collaboration
+          <select name="type">
+            <option>Healthcare / Dispensary Partnership</option>
+            <option>School Health Corner &amp; First-Aid Training</option>
+            <option>Green Barrier &amp; Seedling Support</option>
+            <option>Care Kit Sponsorship</option>
+            <option>General Inquiry</option>
+          </select>
+        </label>
+        <label>Message<textarea name="message" rows="4" required maxlength="1000" placeholder="How would you like to partner?"></textarea></label>
+        <button class="btn big" type="submit">Continue on WhatsApp <svg class="i"><use href="#i-arrow"/></svg></button>
+        <p class="note">Your details are placed in a WhatsApp message. Press send there to deliver it.</p>
+        <p id="form-status" class="mini" role="status" hidden>Your message is ready. If WhatsApp did not open, <a id="wa-link" target="_blank" rel="noopener noreferrer">tap here</a>.</p>
+      </form>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- =====================================================================
-       EDUCATIONAL DEEP DIVE 3: WHY RESPIRATORY FIRST AID SAVES LIVES
-  ====================================================================== -->
-  <section id="first-aid" class="py-20 bg-respire-teal text-white relative overflow-hidden">
-    <div class="absolute inset-0 opacity-10 pointer-events-none">
-      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-respire-breezeLight blur-3xl"></div>
-      <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-respire-leafBright blur-3xl"></div>
-    </div>
+</main>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-12 items-start">
-        
-        <!-- Left: The Urgent "Why" -->
-        <div class="lg:col-span-5 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-respire-breezeLight text-xs font-bold uppercase tracking-wider">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="alert-circle" aria-hidden="true" class="lucide lucide-alert-circle w-4 h-4"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
-            <span>Bridging the Knowledge Gap</span>
-          </div>
-
-          <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">
-            Why Respiratory First Aid Is a Matter of Life and Breath
-          </h2>
-
-          <p class="text-slate-200 text-base leading-relaxed">
-            Every year, thousands of preventable respiratory tragedies occur not because help was impossible, but because a teacher, classmate, parent, or neighbor nearby did not recognize the warning signs or know what to do in those first critical minutes.
-          </p>
-
-          <div class="p-6 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm space-y-3">
-            <h4 class="font-display font-bold text-lg text-respire-breezeLight">Our Educational Curriculum</h4>
-            <p class="text-sm text-slate-200 leading-relaxed">
-              Working alongside certified healthcare professionals and partner institutions, RespireEasy equips teachers, students, and community members with practical, calm emergency response skills—turning bystanders into confident first responders.
-            </p>
-          </div>
-        </div>
-
-        <!-- Right: 4-Step Emergency Response Protocol -->
-        <div class="lg:col-span-7">
-          <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
-            <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-100">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-respire-leaf">RespireEasy First-Aid Framework</span>
-                <h3 class="font-display text-xl font-bold text-respire-teal mt-0.5">4 Steps During an Acute Breathing Crisis</h3>
-              </div>
-              <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-respire-sage text-respire-teal text-xs font-bold">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="book-open-check" aria-hidden="true" class="lucide lucide-book-open-check w-3.5 h-3.5 text-respire-leaf"><path d="M12 5v16"></path><path d="m16 12 2 2 4-4"></path><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344"></path></svg>
-                <span>Taught in Schools</span>
-              </span>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-5">
-              <!-- Step 1 -->
-              <div class="p-5 rounded-2xl bg-respire-sage/70 border border-respire-teal/10">
-                <div class="flex items-center gap-3 mb-3">
-                  <span class="w-8 h-8 rounded-full bg-respire-teal text-white font-sans font-bold text-sm flex items-center justify-center">1</span>
-                  <h4 class="font-sans font-bold text-respire-teal">Sit Upright &amp; Stay Calm</h4>
-                </div>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Help the person sit comfortably upright—never force them to lie flat, which restricts airflow. Reassure them calmly, as panic tightens chest muscles further.
-                </p>
-              </div>
-
-              <!-- Step 2 -->
-              <div class="p-5 rounded-2xl bg-respire-sage/70 border border-respire-teal/10">
-                <div class="flex items-center gap-3 mb-3">
-                  <span class="w-8 h-8 rounded-full bg-respire-breeze text-white font-sans font-bold text-sm flex items-center justify-center">2</span>
-                  <h4 class="font-sans font-bold text-respire-teal">Administer Reliever Inhaler</h4>
-                </div>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Assist the individual with their reliever inhaler (preferably using a spacer chamber) according to their action plan or school health corner protocol.
-                </p>
-              </div>
-
-              <!-- Step 3 -->
-              <div class="p-5 rounded-2xl bg-respire-sage/70 border border-respire-teal/10">
-                <div class="flex items-center gap-3 mb-3">
-                  <span class="w-8 h-8 rounded-full bg-respire-leaf text-white font-sans font-bold text-sm flex items-center justify-center">3</span>
-                  <h4 class="font-sans font-bold text-respire-teal">Clear Air &amp; Loosen Clothing</h4>
-                </div>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Move away from smoke, chalk dust, or crowded spaces into fresh air. Loosen tight collars, ties, or scarves around the neck and chest.
-                </p>
-              </div>
-
-              <!-- Step 4 -->
-              <div class="p-5 rounded-2xl bg-respire-sage/70 border border-respire-teal/10">
-                <div class="flex items-center gap-3 mb-3">
-                  <span class="w-8 h-8 rounded-full bg-amber-600 text-white font-sans font-bold text-sm flex items-center justify-center">4</span>
-                  <h4 class="font-sans font-bold text-respire-teal">Escalate to Medical Care</h4>
-                </div>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  If breathing does not improve within minutes, speech becomes difficult, or lips turn bluish, seek urgent medical care immediately while continuing reliever puffs.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       FOUNDER'S STORY: REBECCAH ATANG'A (SELF-CONTAINED EDITORIAL LAYOUT)
-  ====================================================================== -->
-  <section id="founder" class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-respire-sage rounded-[2.5rem] p-8 sm:p-12 lg:p-16 border border-respire-teal/10">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          
-          <!-- Left: Bespoke Editorial Mission & Founder Quote Card (Zero Placeholders) -->
-          <div class="lg:col-span-5">
-            <div class="bg-respire-teal text-white rounded-3xl p-8 sm:p-10 shadow-soft relative overflow-hidden">
-              <!-- Ambient Glow -->
-              <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-respire-leaf/30 blur-2xl pointer-events-none"></div>
-              <div class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-respire-breeze/25 blur-2xl pointer-events-none"></div>
-
-              <div class="relative z-10 space-y-6">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-respire-breezeLight text-xs font-bold uppercase tracking-wider">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="feather" aria-hidden="true" class="lucide lucide-feather w-3.5 h-3.5"><path d="M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z"></path><path d="M16 8 2 22"></path><path d="M17.488 15H9"></path></svg>
-                  <span>Founder's Conviction</span>
-                </div>
-
-                <blockquote class="font-display text-2xl sm:text-[1.65rem] font-bold leading-snug text-white">
-                  “Environmental care and human care are not separate causes—when we protect the air around our schools and communities, we protect every breath a child takes.”
-                </blockquote>
-
-                <div class="pt-6 border-t border-white/15 flex items-center gap-4">
-                  <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center flex-shrink-0">
-                    <span class="font-display font-extrabold text-respire-teal text-lg">RA</span>
-                  </div>
-                  <div>
-                    <p class="font-sans font-extrabold text-base text-white">Rebeccah Atang'a</p>
-                    <p class="text-xs text-respire-breezeLight font-medium">Founder, RespireEasy Initiative</p>
-                  </div>
-                </div>
-
-                <!-- Direct Contact Badges -->
-                <div class="pt-2 grid grid-cols-2 gap-3">
-                  <a href="tel:0796555439" class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" aria-hidden="true" class="lucide lucide-phone w-3.5 h-3.5 text-respire-breezeLight"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
-                    <span>0796555439</span>
-                  </a>
-                  <a href="https://instagram.com/respireeasy" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition-colors">
-                    <i data-lucide="instagram" class="w-3.5 h-3.5 text-respire-breezeLight"></i>
-                    <span>@respireeasy</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Personal Story Narrative -->
-          <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-respire-teal text-xs font-bold uppercase tracking-wider shadow-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" aria-hidden="true" class="lucide lucide-heart w-3.5 h-3.5 text-respire-leaf"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg>
-              <span>My Story: Living With Bronchitis</span>
-            </div>
-
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-respire-teal leading-tight">
-              A Personal Journey Inspiring a Community Movement
-            </h2>
-
-            <div class="space-y-4 text-slate-600 text-base leading-relaxed">
-              <p>
-                My name is <strong class="text-respire-teal font-semibold">Rebeccah Atang'a</strong>, and I founded <strong class="text-respire-teal font-semibold">RespireEasy</strong> out of my own lived experience fighting for breath.
-              </p>
-              <p>
-                At an early age—just before sitting for my national exams—I was diagnosed with <strong class="text-respire-teal font-semibold">bronchitis</strong>. Navigating the pressure of critical academic milestones while struggling with inflamed airways taught me something unforgettable: when you cannot breathe easily, everything else in life—your education, your confidence, your future—comes to a standstill.
-              </p>
-              <p>
-                Living with a respiratory condition opened my eyes to two urgent realities across our communities. First, environmental air pollution and dust are silent triggers harming thousands of students and elders every day. Second, too many schools, community dispensaries, and families lack basic respiratory supplies and first-aid knowledge when emergencies strike.
-              </p>
-              <p class="font-medium text-respire-teal">
-                Through RespireEasy, I advocate for a future where no child has to choose between their health and their education, and where communities have both cleaner air through botanical green barriers and immediate respiratory care when emergencies arise.
-              </p>
-            </div>
-
-            <!-- Signature Block -->
-            <div class="pt-4 border-t border-respire-teal/10 flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <p class="font-sans font-extrabold text-lg text-respire-teal">Rebeccah Atang'a</p>
-                <p class="text-xs font-medium text-slate-500">Founder &amp; Advocate • RespireEasy</p>
-              </div>
-              <a href="#partner" class="inline-flex items-center gap-2 text-sm font-bold text-respire-leaf hover:text-respire-teal transition-colors">
-                <span>Connect With Rebeccah</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       PARTNERSHIP & GET INVOLVED SECTION
-  ====================================================================== -->
-  <section id="partner" class="py-20 bg-respire-sage border-t border-respire-teal/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-respire-leaf">Collaborate With Us</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-respire-teal mt-2 mb-4">
-          Join the Movement for Cleaner Air &amp; Healthier Lungs
-        </h2>
-        <p class="text-slate-600 text-base sm:text-lg">
-          RespireEasy thrives through meaningful partnerships with healthcare institutions, schools, environmental organizations, and compassionate supporters.
-        </p>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-10 items-start">
-        
-        <!-- Left: 4 Partnership Pathways + Direct Contact Card -->
-        <div class="lg:col-span-6 space-y-5">
-          <div class="grid sm:grid-cols-2 gap-5">
-            <div class="bg-white p-6 rounded-3xl border border-respire-teal/10 shadow-sm">
-              <div class="w-11 h-11 rounded-xl bg-respire-breeze/10 text-respire-breeze flex items-center justify-center mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="stethoscope" aria-hidden="true" class="lucide lucide-stethoscope w-5 h-5"><path d="M11 2v2"></path><path d="M5 2v2"></path><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"></path><path d="M8 15a6 6 0 0 0 12 0v-3"></path><circle cx="20" cy="10" r="2"></circle></svg>
-              </div>
-              <h3 class="font-sans font-bold text-respire-teal text-base mb-2">Healthcare Partners</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Hospitals, pharmacies, and medical NGOs partnering to supply inhalers, nebulizers, medicines, and certified first-aid trainers.
-              </p>
-            </div>
-
-            <div class="bg-white p-6 rounded-3xl border border-respire-teal/10 shadow-sm">
-              <div class="w-11 h-11 rounded-xl bg-respire-teal/10 text-respire-teal flex items-center justify-center mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="school" aria-hidden="true" class="lucide lucide-school w-5 h-5"><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M18 4.933V21"></path><path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6"></path><path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11"></path><path d="M6 4.933V21"></path><circle cx="12" cy="9" r="2"></circle></svg>
-              </div>
-              <h3 class="font-sans font-bold text-respire-teal text-base mb-2">Schools &amp; Educators</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Primary and secondary schools ready to establish equipped health corners, host student first-aid workshops, and plant green barriers.
-              </p>
-            </div>
-
-            <div class="bg-white p-6 rounded-3xl border border-respire-teal/10 shadow-sm">
-              <div class="w-11 h-11 rounded-xl bg-respire-leaf/10 text-respire-leaf flex items-center justify-center mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trees" aria-hidden="true" class="lucide lucide-trees w-5 h-5"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0"></path><path d="M7 16v6"></path><path d="M13 19v3"></path><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"></path></svg>
-              </div>
-              <h3 class="font-sans font-bold text-respire-teal text-base mb-2">Environmental Allies</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Nurseries, forestry groups, and climate advocates contributing indigenous air-purifying seedlings for high-risk pollution zones.
-              </p>
-            </div>
-
-            <div class="bg-white p-6 rounded-3xl border border-respire-teal/10 shadow-sm">
-              <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="gift" aria-hidden="true" class="lucide lucide-gift w-5 h-5"><path d="M12 7v14"></path><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"></path><rect x="3" y="7" width="18" height="4" rx="1"></rect></svg>
-              </div>
-              <h3 class="font-sans font-bold text-respire-teal text-base mb-2">Care Kit Sponsors</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Individuals and corporate sponsors funding RespireEasy Care Kits for financially constrained patients and community dispensaries.
-              </p>
-            </div>
-          </div>
-
-          <!-- Direct Contact Strip -->
-          <div class="bg-white p-6 rounded-3xl border border-respire-teal/10 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-respire-leaf">Direct Contact</span>
-              <p class="font-sans font-bold text-respire-teal text-base mt-0.5">Rebeccah Atang'a</p>
-              <p class="text-xs text-slate-500">Call, WhatsApp, or DM on Instagram</p>
-            </div>
-            <div class="flex flex-wrap gap-2.5">
-              <a href="tel:0796555439" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-respire-sage hover:bg-respire-teal hover:text-white text-respire-teal text-xs font-bold transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" aria-hidden="true" class="lucide lucide-phone w-3.5 h-3.5"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
-                <span>0796555439</span>
-              </a>
-              <a href="https://wa.me/254796555439" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-respire-leaf/10 hover:bg-respire-leaf hover:text-white text-respire-leaf text-xs font-bold transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-circle" aria-hidden="true" class="lucide lucide-message-circle w-3.5 h-3.5"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
-                <span>WhatsApp</span>
-              </a>
-              <a href="https://instagram.com/respireeasy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-respire-breeze hover:text-white text-respire-breeze text-xs font-bold transition-colors">
-                <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
-                <span>@respireeasy</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Interactive Partnership & Advocacy Inquiry Form -->
-        <div class="lg:col-span-6">
-          <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-soft border border-respire-teal/10">
-            <h3 class="font-display text-2xl font-bold text-respire-teal mb-2">Connect With RespireEasy</h3>
-            <p class="text-sm text-slate-600 mb-6">
-              Reach out to collaborate, sponsor a Care Kit, or bring respiratory first-aid education to your school or community.
-            </p>
-
-            <form id="partner-form" class="space-y-4">
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="partner-name" class="block text-xs font-bold text-respire-teal uppercase tracking-wider mb-1.5">Full Name</label>
-                  <input type="text" id="partner-name" required="" placeholder="e.g., Dr. Jane Kamau" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-respire-teal focus:ring-2 focus:ring-respire-teal/10">
-                </div>
-                <div>
-                  <label for="partner-contact" class="block text-xs font-bold text-respire-teal uppercase tracking-wider mb-1.5">Phone or Email</label>
-                  <input type="text" id="partner-contact" required="" placeholder="e.g., 0712 345 678 or email" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-respire-teal focus:ring-2 focus:ring-respire-teal/10">
-                </div>
-              </div>
-
-              <div>
-                <label for="partner-type" class="block text-xs font-bold text-respire-teal uppercase tracking-wider mb-1.5">Area of Collaboration</label>
-                <select id="partner-type" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-respire-teal focus:ring-2 focus:ring-respire-teal/10">
-                  <option value="Healthcare Organization / Dispensary">Healthcare Organization / Dispensary Partnership</option>
-                  <option value="School Health Corner &amp; First Aid">School Health Corner &amp; First-Aid Training</option>
-                  <option value="Botanical Green Barrier &amp; Seedling Support">Botanical Green Barrier &amp; Seedling Support</option>
-                  <option value="Care Kit Sponsorship">Sponsor a RespireEasy Care Kit</option>
-                  <option value="Community Support / General Inquiry">Community Support &amp; General Inquiry</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="partner-message" class="block text-xs font-bold text-respire-teal uppercase tracking-wider mb-1.5">Message</label>
-                <textarea id="partner-message" rows="3" required="" placeholder="Tell us how you would like to partner with RespireEasy..." class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-respire-teal focus:ring-2 focus:ring-respire-teal/10"></textarea>
-              </div>
-
-              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-respire-teal hover:bg-respire-tealDark text-white font-semibold py-3.5 px-6 rounded-xl shadow-sm transition-all cursor-pointer">
-                <span>Send Advocacy Inquiry</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="send" aria-hidden="true" class="lucide lucide-send w-4 h-4"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"></path><path d="M20.7 3.3 9.34 14.66"></path></svg>
-              </button>
-            </form>
-
-            <!-- Custom Inline Confirmation Box -->
-            <div id="form-success-msg" class="hidden mt-5 p-4 rounded-2xl bg-respire-sage border border-respire-leaf/30 text-respire-teal flex items-start gap-3">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 w-5 h-5 text-respire-leaf flex-shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>
-              <div class="text-sm">
-                <p class="font-bold">Thank you for standing with RespireEasy!</p>
-                <p class="text-xs text-slate-600 mt-1">
-                  Your message has been recorded for Rebeccah Atang'a. You can also reach us directly at <strong>0796555439</strong> or on Instagram <strong>@respireeasy</strong>.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       FOOTER
-  ====================================================================== -->
-  <footer class="bg-respire-tealDark text-slate-300 py-14 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
-        
-        <!-- Brand Column -->
-        <div class="md:col-span-5 space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-white rounded-xl p-1.5 flex items-center justify-center">
-              <svg viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-                <path d="M36 58 C35 32, 51 18, 66 15" stroke="#14452F" stroke-width="5" stroke-linecap="round"></path>
-                <path d="M80 15 C96 18, 110 33, 108 54" stroke="#14452F" stroke-width="5" stroke-linecap="round"></path>
-                <path d="M56 96 C68 103, 82 101, 92 93" stroke="#14452F" stroke-width="5" stroke-linecap="round"></path>
-                <polygon points="73,5 63,21 83,21" fill="#14452F"></polygon>
-                <rect x="70.5" y="19" width="5" height="25" fill="#14452F"></rect>
-                <path d="M68 35 C52 35, 45 50, 45 67 C53 64, 60 62, 68 60 Z" fill="#14452F"></path>
-                <path d="M78 35 C94 35, 101 50, 101 68 C95 76, 89 81, 86 80 C81 75, 78 67, 78 59 Z" fill="#14452F"></path>
-                <path d="M15 69 C32 54, 51 74, 71 53 C64 71, 43 66, 15 69 Z" fill="#38A3A5"></path>
-                <path d="M8 83 C29 64, 53 88, 75 64 C68 86, 42 80, 8 83 Z" fill="#4FC3F7"></path>
-                <path d="M86 90 C85 65, 105 56, 128 43 C130 72, 117 94, 89 92 C100 81, 113 69, 121 55 C109 66, 97 78, 86 90 Z" fill="#2E7D32"></path>
-              </svg>
-            </div>
-            <div>
-              <span class="font-sans font-extrabold text-xl text-white tracking-tight block leading-none">RESPIRE EASY</span>
-              <span class="text-xs text-respire-breezeLight">Where environmentalism meets human care</span>
-            </div>
-          </div>
-          <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
-            A grassroots respiratory health and environmental advocacy initiative founded by Rebeccah Atang'a—protecting vulnerable lungs through natural green barriers, emergency care kits, and first-aid education.
-          </p>
-        </div>
-
-        <!-- Quick Links -->
-        <div class="md:col-span-3 space-y-3">
-          <h4 class="font-sans font-bold text-white text-sm uppercase tracking-wider">Advocacy</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="#vision" class="hover:text-white transition-colors">Our Vision &amp; Mission</a></li>
-            <li><a href="#green-barriers" class="hover:text-white transition-colors">Botanical Green Barriers</a></li>
-            <li><a href="#care-kit" class="hover:text-white transition-colors">The RespireEasy Care Kit</a></li>
-            <li><a href="#first-aid" class="hover:text-white transition-colors">Respiratory First Aid</a></li>
-            <li><a href="#founder" class="hover:text-white transition-colors">Rebeccah Atang'a's Story</a></li>
-          </ul>
-        </div>
-
-        <!-- Social & One-Click Download -->
-        <div class="md:col-span-4 space-y-3">
-          <h4 class="font-sans font-bold text-white text-sm uppercase tracking-wider">Connect &amp; Follow</h4>
-          <p class="text-sm text-slate-400">
-            Follow our journey on Instagram or reach out directly to partner with RespireEasy.
-          </p>
-          <div class="pt-2 flex flex-wrap gap-3">
-            <a href="https://instagram.com/respireeasy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition-colors">
-              <i data-lucide="instagram" class="w-4 h-4 text-respire-breezeLight"></i>
-              <span>@respireeasy</span>
-            </a>
-            <a href="tel:0796555439" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" aria-hidden="true" class="lucide lucide-phone w-4 h-4 text-respire-breezeLight"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
-              <span>0796555439</span>
-            </a>
-          </div>
-          <div class="pt-3">
-            <button type="button" id="download-html-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-respire-leaf hover:bg-respire-leafBright text-white text-xs font-bold shadow-sm transition-colors cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" aria-hidden="true" class="lucide lucide-download w-4 h-4"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
-              <span>Download Website File (index.html)</span>
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Bottom Copyright -->
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-        <p>© <span id="year">2026</span> RespireEasy • Rebeccah Atang'a. All rights reserved.</p>
-        <p>Where Environmentalism Meets Human Care • Kenya</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- =====================================================================
-       JAVASCRIPT INTERACTIVITY
-  ====================================================================== -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (window.lucide) {
-        lucide.createIcons();
-      }
-
-      const yearEl = document.getElementById('year');
-      if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-      // Mobile Navigation Toggle
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-
-      if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener('click', () => {
-          mobileMenu.classList.toggle('hidden');
-        });
-
-        mobileLinks.forEach(link => {
-          link.addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
-          });
-        });
-      }
-
-      // Interactive Care Kit Explorer Data
-      const kitData = {
-        inhaler: {
-          badge: 'Emergency Relief Core',
-          title: 'Salbutamol Reliever Inhaler',
-          icon: 'wind',
-          desc: 'A fast-acting bronchodilator inhaler that relaxes tightened airway muscles within minutes during an asthma attack or severe bronchitis episode. For students at school or community members far from a hospital, having an accessible reliever inhaler bridges the critical gap between symptom onset and medical care.',
-          impact: 'Equips school health corners and low-income patients who cannot afford out-of-pocket emergency inhalers, preventing avoidable hospitalizations and missed school days.'
-        },
-        spacer: {
-          badge: 'Effective Medication Delivery',
-          title: 'Inhalation Spacer Chamber',
-          icon: 'cylinder',
-          desc: 'During a frightening breathing emergency, coordinating a deep breath with pressing an inhaler is difficult—especially for young school children and elderly community members. A spacer holds the mist briefly so the user can breathe it in naturally and deeply into the lungs.',
-          impact: 'Dramatically improves medication delivery to the lower airways while reducing throat irritation, making emergency treatment safe and effective for all ages.'
-        },
-        masks: {
-          badge: 'Daily Environmental Shield',
-          title: 'Medical Protective Face Masks',
-          icon: 'shield-plus',
-          desc: 'High-filtration protective masks provide an immediate physical barrier against roadside dust, smoke, pollen, and airborne pollutants during high-pollution days, windy dry seasons, or commutes near busy corridors.',
-          impact: 'Prevents acute flare-ups before they start for students walking to school and elders living in dust-prone or congested neighborhoods.'
-        },
-        medicine: {
-          badge: 'Partner-Guided Care',
-          title: 'Essential Respiratory Medicines',
-          icon: 'pill',
-          desc: 'Curated in collaboration with licensed healthcare partners and local dispensaries, each kit includes basic supportive medications to help manage airway inflammation and respiratory symptoms under medical guidance.',
-          impact: 'Relieves the immediate financial burden on underserved families and community dispensaries experiencing medication stockouts.'
-        },
-        hygiene: {
-          badge: 'Safe & Sterile Handling',
-          title: 'Sterile Wipes & Hand Sanitizer',
-          icon: 'sparkles',
-          desc: 'Clean hands and sanitized inhaler mouthpieces are essential to preventing secondary respiratory infections. Each kit contains alcohol-based hand sanitizer and individually sealed sterile wipes.',
-          impact: 'Ensures hygienic emergency care in busy school health corners and rural dispensaries where clean running water may not always be immediately accessible.'
-        },
-        booklet: {
-          badge: 'Life-Saving Knowledge',
-          title: 'RespireEasy Booklet',
-          icon: 'book-open',
-          desc: 'A clear, illustrated pocket guide written in accessible language detailing how to recognize early respiratory distress, use an inhaler and spacer properly, and execute the 4-step respiratory first-aid response.',
-          impact: 'Empowers teachers, students, parents, and neighbors to act calmly and decisively during an emergency—turning fear into life-saving action.'
-        }
-      };
-
-      const kitButtons = document.querySelectorAll('.kit-item-btn');
-      const badgeEl = document.getElementById('kit-detail-badge');
-      const titleEl = document.getElementById('kit-detail-title');
-      const descEl = document.getElementById('kit-detail-desc');
-      const impactEl = document.getElementById('kit-detail-impact');
-      const iconEl = document.getElementById('kit-detail-icon');
-
-      kitButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const key = btn.getAttribute('data-kit');
-          const item = kitData[key];
-          if (!item) return;
-
-          kitButtons.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-
-          badgeEl.textContent = item.badge;
-          titleEl.textContent = item.title;
-          descEl.textContent = item.desc;
-          impactEl.textContent = item.impact;
-
-          if (iconEl && window.lucide) {
-            iconEl.setAttribute('data-lucide', item.icon);
-            lucide.createIcons();
-          }
-        });
-      });
-
-      // Partnership Form Submission Handler
-      const partnerForm = document.getElementById('partner-form');
-      const successMsg = document.getElementById('form-success-msg');
-
-      if (partnerForm && successMsg) {
-        partnerForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          successMsg.classList.remove('hidden');
-          partnerForm.reset();
-        });
-      }
-
-      // One-Click Download Self-Contained index.html File
-      const downloadBtn = document.getElementById('download-html-btn');
-      if (downloadBtn) {
-        downloadBtn.addEventListener('click', () => {
-          const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-          const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'index.html';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-        });
-      }
-    });
-  </script>
-
-
-      <script>
-        (function() {
-          // The root element's background fills the whole page. As in CSS,
-          // the body's background is used when the root element has none.
-          function getPageBackgroundColor() {
-            var docStyle = window.getComputedStyle(document.documentElement);
-            var color = docStyle.backgroundColor;
-            if ((color === 'rgba(0, 0, 0, 0)' || color === 'transparent') &&
-                docStyle.backgroundImage === 'none' && document.body) {
-              color = window.getComputedStyle(document.body).backgroundColor;
-            }
-            return color || '';
-          }
-
-          var lastReportedColor = '';
-          function reportBackgroundColor() {
-            try {
-              var color = getPageBackgroundColor();
-              if (color === lastReportedColor) return;
-              lastReportedColor = color;
-              window.parent.postMessage({
-                type: 'ATARI_CODE_EMBED_BACKGROUND_COLOR',
-                backgroundColor: color
-              }, '*');
-            } catch (e) {}
-          }
-
-          // The page background usually changes through an attribute on html
-          // or body (for example a theme class), a style sheet in head, or the
-          // system color scheme.
-          if (typeof MutationObserver !== 'undefined') {
-            var observer = new MutationObserver(reportBackgroundColor);
-            observer.observe(document.documentElement, {attributes: true});
-            if (document.body) {
-              observer.observe(document.body, {attributes: true});
-            }
-            if (document.head) {
-              observer.observe(document.head, {
-                attributes: true,
-                childList: true,
-                subtree: true,
-                characterData: true
-              });
-            }
-          }
-          var colorSchemeQuery =
-              window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-          if (colorSchemeQuery && colorSchemeQuery.addEventListener) {
-            colorSchemeQuery.addEventListener('change', reportBackgroundColor);
-          }
-          window.addEventListener('load', reportBackgroundColor);
-          window.addEventListener('transitionend', reportBackgroundColor);
-          window.addEventListener('animationend', reportBackgroundColor);
-          reportBackgroundColor();
-        })();
-      </script>
-    </body></html>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="logo chip"><use href="#logo"/></svg>
+      <span><b>RESPIRE EASY</b><small>Where environmentalism meets human care</small></span>
+    </a>
+    <p>Protecting vulnerable lungs through green barriers, emergency care kits and first-aid education.</p>
+    <p>© <span id="year">2026</span> RespireEasy • Rebeccah Atang'a • Kenya</p>
+  </div>
+</footer>
+</body>
+</html>
